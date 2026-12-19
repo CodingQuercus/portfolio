@@ -1,5 +1,7 @@
 import Image, { StaticImageData } from 'next/image';
 
+import { COLUMN_GAP } from './readingWidth';
+
 type Mockup = {
     src: StaticImageData;
     alt: string;
@@ -29,8 +31,12 @@ export default function ProjectMockupGrid({
         6: 'grid-cols-2 md:grid-cols-6',
     }[cols];
 
+    // Two columns share the page's gutter so they line up with sections
+    // that have an image beside the text; phone strips sit closer together.
+    const gapClass = cols <= 2 ? COLUMN_GAP : 'gap-4 md:gap-6';
+
     return (
-        <div className={`grid ${colClass} gap-4 md:gap-6 lg:gap-8`}>
+        <div className={`grid ${colClass} ${gapClass} w-full`}>
             {mockups.map((mockup) => (
                 <figure
                     key={mockup.src.src}
