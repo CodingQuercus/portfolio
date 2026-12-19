@@ -5,4 +5,3 @@
 // and below it. COLUMN_GAP is the gutter between those halves.
 export const READING_WIDTH = 'w-full max-w-[65ch]';
 export const COLUMN_GAP = 'gap-4 md:gap-6 lg:gap-12';
-export const MEDIA_WIDTH = 'w-full lg:w-4/5';

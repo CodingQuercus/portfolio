@@ -1,6 +1,6 @@
 import ProjectStatCard from './ProjectStatCard';
+import { COLUMN_GAP } from './readingWidth';
 
-import { MEDIA_WIDTH } from './readingWidth';
 type StatItem = {
     value: string;
     label: string;
@@ -12,8 +12,9 @@ type ProjectStatRowProps = {
 };
 
 export default function ProjectStatRow({ stats }: ProjectStatRowProps) {
+    const cols = stats.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
     return (
-        <div className={`flex flex-col md:flex-row gap-4 ${MEDIA_WIDTH}`}>
+        <div className={`grid grid-cols-1 ${cols} ${COLUMN_GAP} w-full`}>
             {stats.map((stat) => (
                 <ProjectStatCard key={stat.label} {...stat} />
             ))}
