@@ -1,4 +1,5 @@
 import ProjectCard from '@/app/components/ProjectCard';
+import BackButton from './BackButton';
 
 type ProjectHeaderProps = {
     title: string;
@@ -7,6 +8,7 @@ type ProjectHeaderProps = {
     tags: string[];
     role: string;
     year: string;
+    links?: { label: string; href: string }[];
 };
 
 export default function ProjectHeader({
@@ -16,17 +18,22 @@ export default function ProjectHeader({
     tags,
     role,
     year,
+    links,
 }: ProjectHeaderProps) {
     return (
-        <ProjectCard
-            title={title}
-            backgroundColor={backgroundColor}
-            description={description}
-            tags={tags}
-            headingLevel="h1"
-            variant="compact"
-            role={role}
-            year={year}
-        />
+        <header className="flex flex-col gap-4 md:gap-5">
+            <BackButton label="Back to projects" />
+            <ProjectCard
+                title={title}
+                backgroundColor={backgroundColor}
+                description={description}
+                tags={tags}
+                headingLevel="h1"
+                variant="compact"
+                role={role}
+                year={year}
+                links={links}
+            />
+        </header>
     );
 }

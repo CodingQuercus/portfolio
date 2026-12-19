@@ -1,5 +1,6 @@
 'use client';
 import Image, { StaticImageData } from 'next/image';
+import { ExternalLink } from 'lucide-react';
 import PillButton from './PillButton';
 import { CARD_TEXT } from './cardText';
 
@@ -16,7 +17,13 @@ type ProjectCardProps = {
     /** Shown under the title on project pages. */
     role?: string;
     year?: string;
+    /** External links (live demo, code, thesis), shown as text links on project pages. */
+    links?: { label: string; href: string }[];
 };
+
+// Text link on the card colour: underlined in the card's own text colour.
+const CARD_LINK =
+    'underline decoration-1 underline-offset-4 decoration-current/40 hover:decoration-current transition-colors duration-300';
 
 export default function ProjectCard({
     title,
@@ -30,6 +37,7 @@ export default function ProjectCard({
     variant = 'default',
     role,
     year,
+    links,
 }: ProjectCardProps) {
     const Heading = headingLevel;
     const isCompact = variant === 'compact';
@@ -89,6 +97,31 @@ export default function ProjectCard({
                         </li>
                     ))}
                 </ul>
+                {links && links.length > 0 && (
+                    <ul className="flex flex-row flex-wrap gap-x-4 gap-y-2 shrink-0">
+                        {links.map((link) => (
+                            <li key={link.href}>
+                                <a
+                                    href={link.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex flex-row items-center gap-1 type-small"
+                                >
+                                    <span className={CARD_LINK}>
+                                        {link.label}
+                                    </span>
+                                    <ExternalLink
+                                        size={14}
+                                        aria-hidden="true"
+                                    />
+                                    <span className="sr-only">
+                                        (opens in new tab)
+                                    </span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                )}
                 {href && (
                     <PillButton
                         arrow="right"
