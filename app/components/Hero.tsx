@@ -228,8 +228,8 @@ export default function Hero() {
             className="relative flex flex-col gap-2 md:gap-4 justify-center min-h-screen overflow-x-clip [--name:clamp(6rem,10vw,8rem)]"
         >
             <h1 className="sr-only">
-                Åke Flatholm — UX Designer and Developer based in Sweden. I
-                enjoy the process of making complex systems easier to use.
+                Åke Flatholm, UX Designer and Developer based in Sweden. I enjoy
+                the process of making complex systems easier to use.
             </h1>
 
             {!split && (

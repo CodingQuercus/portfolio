@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 
-import BackButton from '@/app/components/projects/BackButton';
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
 import ProjectMockupGrid from '@/app/components/projects/ProjectMockupGrid';
 import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
-import PillButton from '@/app/components/PillButton';
+import ProjectColumns from '@/app/components/projects/ProjectColumns';
 
 import homeEmptyImage from '@/public/bouldr/bouldr_home_empty.png';
 import homeImage from '@/public/bouldr/bouldr_home.png';
@@ -17,19 +16,15 @@ import newRouteFilledImage from '@/public/bouldr/bouldr_new_route.png';
 import routeDetailImage from '@/public/bouldr/bouldr_routedetail.png';
 import cameraImage from '@/public/bouldr/bouldr_camera.png';
 
-import { ExternalLink } from 'lucide-react';
-
 export const metadata: Metadata = {
     title: 'BouldR',
-    description: 
+    description:
         'A native Android app for climbers to log routes, track progress, and review sessions. Built with Kotlin, Jetpack Compose, Room, and CameraX following MVVM architecture.',
 };
 
 export default function BouldRPage() {
     return (
-        <article className="flex flex-col gap-10 md:gap-14 min-h-screen pt-24 md:pt-28">
-            <BackButton label="Back to projects" />
-
+        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
             <ProjectHeader
                 title="BouldR"
                 backgroundColor="#B45309"
@@ -37,6 +32,12 @@ export default function BouldRPage() {
                 tags={['Kotlin', 'Jetpack Compose', 'Room', 'CameraX', 'MVVM']}
                 role="Developer & Designer"
                 year="2025"
+                links={[
+                    {
+                        label: 'Code on GitHub',
+                        href: 'https://github.com/codingquercus/bouldr',
+                    },
+                ]}
             />
 
             <ProjectSection title="Problem">
@@ -59,12 +60,12 @@ export default function BouldRPage() {
                         {
                             src: homeEmptyImage,
                             alt: 'Empty home screen showing zero completed boulders, zero planned, and a dash for hardest grade, with a prompt to add the first route.',
-                            caption: 'Home — empty state',
+                            caption: 'Home with no routes yet',
                         },
                         {
                             src: homeImage,
                             alt: 'Home screen showing one completed boulder, one planned route with hardest grade 3c, and a recent activity list with The Slab as planned and Warmup as completed.',
-                            caption: 'Home — with routes',
+                            caption: 'Home with routes',
                         },
                         {
                             src: routesImage,
@@ -94,7 +95,7 @@ export default function BouldRPage() {
                         {
                             src: newRouteImage,
                             alt: 'New route form with an empty photo placeholder, Ta foto and Ladda upp buttons, and empty fields for route name, grade, notes and a mark as completed checkbox.',
-                            caption: 'Add route — empty',
+                            caption: 'Adding a route',
                         },
                         {
                             src: cameraImage,
@@ -104,7 +105,7 @@ export default function BouldRPage() {
                         {
                             src: newRouteFilledImage,
                             alt: 'New route form filled in with a photo of yellow holds, route name The Slab, grade 5c, and notes reading Ser ut att vara en klurig start.',
-                            caption: 'Add route — filled in',
+                            caption: 'A route filled in',
                         },
                     ]}
                     cols={5}
@@ -124,12 +125,12 @@ export default function BouldRPage() {
                         {
                             src: routesEmptyImage,
                             alt: 'Routes screen in empty state showing no planned and no completed routes.',
-                            caption: 'Routes — empty state',
+                            caption: 'Routes with none saved yet',
                         },
                         {
                             src: routesImage,
                             alt: 'Routes screen with one planned route and one completed route, each showing a thumbnail, grade, date and status badge.',
-                            caption: 'Routes — with entries',
+                            caption: 'Routes with entries',
                         },
                         {
                             src: routeDetailImage,
@@ -143,24 +144,26 @@ export default function BouldRPage() {
             </ProjectSection>
 
             <ProjectSection title="Technical decisions">
-                <ProjectKeyInsight
-                    introduction="All data stays on the device."
-                    paragraphs={[
-                        "There's no backend and no user accounts. Everything is stored locally using Room. This kept the scope realistic for a course project and made sense for the use case. A personal training log doesn't need to live anywhere other than your own phone. The settings screen exposes a single destructive option: clear all data.",
-                    ]}
-                />
-                <ProjectKeyInsight
-                    introduction="CameraX over the standard camera intent."
-                    paragraphs={[
-                        'Using CameraX instead of delegating to the system camera allowed for a fully custom camera UI embedded within the app. Photos taken in-app and images uploaded from the gallery are both copied to internal storage with timestamp-based filenames. This keeps the URI stable even if the source file is later moved or deleted.',
-                    ]}
-                />
-                <ProjectKeyInsight
-                    introduction="ViewModelFactory for correct lifecycle handling."
-                    paragraphs={[
-                        'A PlannedRouteViewModelFactory is used to construct the ViewModel with the DAO injected, rather than instantiating it directly. This ensures the ViewModel survives configuration changes like screen rotation and that the DAO dependency is wired up correctly.',
-                    ]}
-                />
+                <ProjectColumns>
+                    <ProjectKeyInsight
+                        introduction="All data stays on the device."
+                        paragraphs={[
+                            "There's no backend and no user accounts. Everything is stored locally using Room. This kept the scope realistic for a course project and made sense for the use case. A personal training log doesn't need to live anywhere other than your own phone. The settings screen exposes a single destructive option: clear all data.",
+                        ]}
+                    />
+                    <ProjectKeyInsight
+                        introduction="CameraX over the standard camera intent."
+                        paragraphs={[
+                            'Using CameraX instead of delegating to the system camera allowed for a fully custom camera UI embedded within the app. Photos taken in-app and images uploaded from the gallery are both copied to internal storage with timestamp-based filenames. This keeps the URI stable even if the source file is later moved or deleted.',
+                        ]}
+                    />
+                    <ProjectKeyInsight
+                        introduction="ViewModelFactory for correct lifecycle handling."
+                        paragraphs={[
+                            'A PlannedRouteViewModelFactory is used to construct the ViewModel with the DAO injected, rather than instantiating it directly. This ensures the ViewModel survives configuration changes like screen rotation and that the DAO dependency is wired up correctly.',
+                        ]}
+                    />
+                </ProjectColumns>
             </ProjectSection>
 
             <ProjectSection title="Revisiting the UI">
@@ -179,19 +182,6 @@ export default function BouldRPage() {
                     ]}
                 />
             </ProjectSection>
-
-            <PillButton
-                href="https://github.com/codingquercus/bouldr"
-                target="_blank"
-            >
-                View on GitHub
-                <ExternalLink
-                    size={16}
-                    className="md:w-5 md:h-5"
-                    aria-hidden="true"
-                />
-                <span className="sr-only">(opens in new tab)</span>
-            </PillButton>
         </article>
     );
 }

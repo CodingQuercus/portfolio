@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import BackButton from '@/app/components/projects/BackButton';
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
@@ -24,59 +23,27 @@ export const metadata: Metadata = {
         'A safety app developed in collaboration with marketing students at Edith Cowan University in Perth, providing users with hazard alerts and local community posts across Western Australia.',
 };
 
-const clusterCode = `const groupPins = (pins: Pin[], region: Region) => {
-  // Threshold proportional to zoom level
-  const threshold = region.latitudeDelta * 0.2;
+const clusterCode = `// Pins closer than this join the same group, so groups
+// grow as you zoom out and split up as you zoom in.
+const threshold = region.latitudeDelta * 0.2;
 
-  const groups: { latitude: number; longitude: number; pins: Pin[] }[] = [];
-  const visited = new Set<number>();
+for (let j = i + 1; j < pins.length; j++) {
+  if (visited.has(j)) continue;
 
-  for (let i = 0; i < pins.length; i++) {
-    if (visited.has(i)) continue;
+  const target = pins[j];
+  const latDiff = Math.abs(current.latitude - target.latitude);
+  const lonDiff = Math.abs(current.longitude - target.longitude);
 
-    const group = [pins[i]];
-    const queue = [pins[i]];
-    visited.add(i);
-
-    // BFS — find all pins within threshold distance
-    while (queue.length > 0) {
-      const current = queue.pop()!;
-
-      for (let j = i + 1; j < pins.length; j++) {
-        if (visited.has(j)) continue;
-
-        const target = pins[j];
-        const latDiff = Math.abs(current.latitude - target.latitude);
-        const lonDiff = Math.abs(current.longitude - target.longitude);
-
-        if (latDiff < threshold && lonDiff < threshold) {
-          group.push(target);
-          queue.push(target);
-          visited.add(j);
-        }
-      }
-    }
-
-    // Place group marker at average position of all pins
-    const avg = group.reduce(
-      (acc, pin) => ({
-        latitude: acc.latitude + pin.latitude / group.length,
-        longitude: acc.longitude + pin.longitude / group.length,
-      }),
-      { latitude: 0, longitude: 0 }
-    );
-
-    groups.push({ ...avg, pins: group });
+  if (latDiff < threshold && lonDiff < threshold) {
+    group.push(target);
+    queue.push(target);
+    visited.add(j);
   }
-
-  return groups;
-};`;
+}`;
 
 export default function AwarePage() {
     return (
-        <article className="flex flex-col gap-10 md:gap-14 min-h-screen pt-24 md:pt-28">
-            <BackButton label="Back to projects" />
-
+        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
             <ProjectHeader
                 title="aWAre"
                 backgroundColor="#137F5C"
@@ -104,16 +71,20 @@ export default function AwarePage() {
                 />
             </ProjectSection>
 
-            <ProjectSection title="Concept Evolution">
+            <ProjectSection
+                title="Concept Evolution"
+                media={
+                    <ProjectImage
+                        src={moscowImage}
+                        alt="MoSCoW produced after the joint concept session with ECU students."
+                    />
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
                         'We started with two concepts. A map app showing hazards, and a quiz app for learning about dangers before arriving. The ECU students pushed back on both. The map was too similar to what already existed, and they believed that no one would open a quiz app while visiting. But both had something worth keeping, and the discussion that followed led to a new concept combining the map concept with a community feature.',
                         'We made one decision early that shaped everything after: the app would inform, not advise. Users are responsible for their own choices. aWAre helps the user to gain awareness about their surroundings, but what they do with that information is up to them.',
                     ]}
-                />
-                <ProjectImage
-                    src={moscowImage}
-                    alt="MoSCoW produced after the joint concept session with ECU students."
                 />
             </ProjectSection>
 
@@ -152,45 +123,47 @@ export default function AwarePage() {
                 />
             </ProjectSection>
 
-            <ProjectSection title="Pin Clustering">
+            <ProjectSection
+                title="Pin Clustering"
+                media={
+                    <ProjectCodeBlock
+                        code={clusterCode}
+                        description="The core of groupPins in TypeScript: every pin within the threshold joins the group"
+                    />
+                }
+                below={
+                    <ProjectMockupGrid
+                        cols={4}
+                        aspectRatio="9/19"
+                        mockups={[
+                            {
+                                src: clusterBefore,
+                                alt: 'Overlapping pins before clustering.',
+                                caption: 'Before clustering',
+                            },
+                            {
+                                src: clusterOne,
+                                alt: 'All pins clustered into one.',
+                                caption: 'Widest zoom',
+                            },
+                            {
+                                src: clusterThree,
+                                alt: 'Cluster dissolving into pins.',
+                                caption: 'Zooming in',
+                            },
+                            {
+                                src: clusterFour,
+                                alt: 'Individual pins at closer zoom.',
+                                caption: 'Closer zoom',
+                            },
+                        ]}
+                    />
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
                         'As the map filled with hazard pins, a problem emerged. When multiple pins appeared close together they overlapped and became hard to read. My individual assignment was to solve this.',
                         'Instead of using a ready-made clustering library, I built a custom algorithm. Pins are grouped based on their latitude and longitude relative to the current zoom level, so clusters dissolve into individual pins as the user zooms in.',
-                    ]}
-                />
-                <ProjectMockupGrid
-                    cols={5}
-                    aspectRatio="9/19"
-                    mockups={[
-                        {
-                            src: clusterBefore,
-                            alt: 'Overlapping pins before clustering.',
-                            caption: 'Before clustering',
-                        },
-                        {
-                            src: clusterOne,
-                            alt: 'All pins clustered into one.',
-                            caption: 'Widest zoom',
-                        },
-                        {
-                            src: clusterThree,
-                            alt: 'Cluster dissolving into pins.',
-                            caption: 'Zooming in',
-                        },
-                        {
-                            src: clusterFour,
-                            alt: 'Individual pins at closer zoom.',
-                            caption: 'Closer zoom',
-                        },
-                    ]}
-                />
-                <ProjectCodeBlock
-                    code={clusterCode}
-                    description="groupPins algorithm implemented with TypeScript"
-                />
-                <ProjectParagraph
-                    paragraphs={[
                         'The algorithm works well for a small set of pins, but it runs in O(n²) time. For every pin it checks every other pin. For a dataset with thousands of pins this would become noticeably slow, and is something I would revisit if the app were to scale. The grouping threshold is also a magic number tuned by trial and error rather than calculated from the actual viewport dimensions.',
                     ]}
                 />

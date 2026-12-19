@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 
-import BackButton from '@/app/components/projects/BackButton';
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
@@ -21,9 +20,7 @@ export const metadata: Metadata = {
 
 export default function FikaSpeletPage() {
     return (
-        <article className="flex flex-col gap-10 md:gap-14 min-h-screen pt-24 md:pt-28">
-            <BackButton label="Back to projects" />
-
+        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
             <ProjectHeader
                 title="FikaSpelet"
                 backgroundColor="#0050A1"

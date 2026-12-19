@@ -1,12 +1,10 @@
 import { Metadata } from 'next';
 
-import BackButton from '@/app/components/projects/BackButton';
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
 import ProjectMockupGrid from '@/app/components/projects/ProjectMockupGrid';
 import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
-import PillButton from '@/app/components/PillButton';
 
 import iphoneStart from '@/public/sng/sng_i_start.png';
 import iphoneCreate from '@/public/sng/sng_i_create.png';
@@ -31,8 +29,6 @@ import androidChat from '@/public/sng/sng_a_chat.png';
 import androidCorrect from '@/public/sng/sng_a_correct_guess.png';
 import androidLeaderboard from '@/public/sng/sng_a_leaderboard.png';
 
-import { ExternalLink } from 'lucide-react';
-
 export const metadata: Metadata = {
     title: "Sketch'N'Guess",
     description:
@@ -41,9 +37,7 @@ export const metadata: Metadata = {
 
 export default function SketchPage() {
     return (
-        <article className="flex flex-col gap-10 md:gap-14 min-h-screen pt-24 md:pt-28">
-            <BackButton label="Back to projects" />
-
+        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
             <ProjectHeader
                 title="Sketch'N'Guess"
                 backgroundColor="#D11F70"
@@ -59,6 +53,16 @@ export default function SketchPage() {
                 ]}
                 role="Developer & Designer"
                 year="2024"
+                links={[
+                    {
+                        label: 'App code on GitHub',
+                        href: 'https://github.com/codingquercus/sng-app',
+                    },
+                    {
+                        label: 'Server code on GitHub',
+                        href: 'https://github.com/codingquercus/sng-server',
+                    },
+                ]}
             />
 
             <ProjectSection title="Problem">
@@ -83,12 +87,12 @@ export default function SketchPage() {
                         {
                             src: iphoneStart,
                             alt: "iOS home screen showing the Sketch'N'Guess logo with Join, Create and Rules buttons.",
-                            caption: 'iOS — Home screen',
+                            caption: 'Home screen on iOS',
                         },
                         {
                             src: androidStart,
                             alt: "Android home screen showing the Sketch'N'Guess logo with Join, Create and Rules buttons.",
-                            caption: 'Android — Home screen',
+                            caption: 'Home screen on Android',
                         },
                     ]}
                 />
@@ -104,27 +108,27 @@ export default function SketchPage() {
                         {
                             src: iphoneCreate,
                             alt: 'iOS create screen showing a map with a canvas boundary and canvas size options.',
-                            caption: 'iOS — Create: Setup of canvas',
+                            caption: 'Setting up the canvas on iOS',
                         },
                         {
                             src: iphoneCreate2,
                             alt: 'iOS create screen showing a map preview, canvas size set to 50x50, duration set to 3 minutes, rounds set to 5, nickname field filled with Oak, plus Back and Create buttons.',
-                            caption: 'iOS — Create: Setup of game settings',
+                            caption: 'Setting up the game on iOS',
                         },
                         {
                             src: iphoneLobby,
                             alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with player OAK on 0 points, and Leave and Start buttons.',
-                            caption: 'iOS — Created lobby',
+                            caption: 'The created lobby on iOS',
                         },
                         {
                             src: androidJoin,
                             alt: 'Android join screen showing an empty form with fields for Lobby Code and Nickname, plus Back and Join buttons.',
-                            caption: 'Android — Join popup',
+                            caption: 'Joining a game on Android',
                         },
                         {
                             src: androidJoin2,
                             alt: 'Android join screen showing the join form filled in with lobby code Q286O5 and nickname Oak2.',
-                            caption: 'Android — Entered information',
+                            caption: 'Join details filled in on Android',
                         },
                     ]}
                     cols={5}
@@ -142,22 +146,22 @@ export default function SketchPage() {
                         {
                             src: iphoneLobby2,
                             alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with players OAK and OAK2 both on 0 points, and Leave and Start buttons.',
-                            caption: 'iOS — Lobby',
+                            caption: 'Lobby on iOS',
                         },
                         {
                             src: androidLobby,
                             alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with players OAK and OAK2 both on 0 points, and a Leave button.',
-                            caption: 'Android — Lobby',
+                            caption: 'Lobby on Android',
                         },
                         {
                             src: iphoneGamestart,
                             alt: 'iOS lobby screen showing the countdown overlay with the number 4, room code Q28605, and players OAK and OAK2 both on 0 points.',
-                            caption: 'iOS — Countdown before round',
+                            caption: 'Countdown before a round on iOS',
                         },
                         {
                             src: androidGamestart,
                             alt: 'Android lobby screen showing the countdown overlay with the number 4 before the round starts.',
-                            caption: 'Android — Countdown before round',
+                            caption: 'Countdown before a round on Android',
                         },
                     ]}
                     cols={5}
@@ -175,22 +179,22 @@ export default function SketchPage() {
                         {
                             src: androidDraw,
                             alt: 'Android draw screen showing the word BOX, an empty map canvas, drawing tools for brush size, stroke style, undo, and color, plus a To Lobby button.',
-                            caption: 'Android — Drawing in progress',
+                            caption: 'Drawing in progress on Android',
                         },
                         {
                             src: androidDraw2,
                             alt: 'Android draw screen showing the word BOX with a slightly larger brush size selected on the drawing tools panel.',
-                            caption: 'Android — Drawing further along',
+                            caption: 'Drawing further along on Android',
                         },
                         {
                             src: iphoneGuess,
                             alt: 'iOS guess screen showing a partial GPS-traced shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
-                            caption: 'iOS — Watching the drawing appear',
+                            caption: 'Watching the drawing appear on iOS',
                         },
                         {
                             src: iphoneGuess2,
                             alt: 'iOS guess screen showing a near-complete GPS-traced box shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
-                            caption: 'iOS — Guessing',
+                            caption: 'Guessing on iOS',
                         },
                     ]}
                     cols={5}
@@ -208,32 +212,32 @@ export default function SketchPage() {
                         {
                             src: iphoneChat,
                             alt: 'iOS draw screen showing the word BOX, a chat message from OAK2 reading HOUSE on the map canvas, drawing tools for brush size, stroke style, undo, and color, plus a To Lobby button.',
-                            caption: 'iOS — Chat with guesses',
+                            caption: 'Chat with guesses on iOS',
                         },
                         {
                             src: androidChat,
                             alt: 'Android guess screen showing the map canvas, a chat message from OAK2 reading HOUSE, a text input for guesses, a Guess button, and a To Lobby button.',
-                            caption: 'Android — Chat with guesses',
+                            caption: 'Chat with guesses on Android',
                         },
                         {
                             src: iphoneCorrect,
                             alt: 'iOS guess screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX, with the guess input and buttons faded in the background.',
-                            caption: 'iOS — Correct guess',
+                            caption: 'A correct guess on iOS',
                         },
                         {
                             src: androidCorrect,
                             alt: 'Android draw screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX.',
-                            caption: 'Android — Correct guess',
+                            caption: 'A correct guess on Android',
                         },
                         {
                             src: iphoneLeaderboard,
                             alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and Leave and Start buttons.',
-                            caption: 'iOS — Updated leaderboard',
+                            caption: 'Updated leaderboard on iOS',
                         },
                         {
                             src: androidLeaderboard,
                             alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and a Leave button.',
-                            caption: 'Android — Updated leaderboard',
+                            caption: 'Updated leaderboard on Android',
                         },
                     ]}
                     cols={6}
@@ -258,33 +262,6 @@ export default function SketchPage() {
                     ]}
                 />
             </ProjectSection>
-
-            <div className="flex flex-row flex-wrap gap-2 md:gap-4">
-                <PillButton
-                    href="https://github.com/codingquercus/sng-app"
-                    target="_blank"
-                >
-                    View Client Code on GitHub
-                    <ExternalLink
-                        size={16}
-                        className="md:w-5 md:h-5"
-                        aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in new tab)</span>
-                </PillButton>
-                <PillButton
-                    href="https://github.com/codingquercus/sng-server"
-                    target="_blank"
-                >
-                    View Server Code on GitHub
-                    <ExternalLink
-                        size={16}
-                        className="md:w-5 md:h-5"
-                        aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in new tab)</span>
-                </PillButton>
-            </div>
         </article>
     );
 }
