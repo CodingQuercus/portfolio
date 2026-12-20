@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
-import BackButton from '@/app/components/projects/BackButton';
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
 import ProjectImage from '@/app/components/projects/ProjectImage';
+import ProjectImageRow from '@/app/components/projects/ProjectImageRow';
 import ProjectMockupGrid from '@/app/components/projects/ProjectMockupGrid';
 import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
-import PillButton from '@/app/components/PillButton';
+import ProjectColumns from '@/app/components/projects/ProjectColumns';
 
 // Raw screenshots of the current app (demo account). To be replaced with device mockups.
 import erImage from '@/public/maj/maj_er.png';
@@ -25,22 +27,18 @@ import mobileListImage from '@/public/maj/v2/mobile-02-applications.png';
 import mobileCalendarImage from '@/public/maj/v2/mobile-04-calendar.png';
 import mobileDetailImage from '@/public/maj/v2/mobile-06-detail-events.png';
 
-import { ExternalLink } from 'lucide-react';
-
 export const metadata: Metadata = {
     title: 'Maj',
     description:
-        'A full-stack job application tracker built with Next.js, TypeScript and Supabase: applications, saved jobs with deadlines, interviews in a calendar and an overview that measures effort.',
+        "A full-stack job application tracker built with Next.js, TypeScript and Supabase, with saved jobs and deadlines, a calendar for interviews and an overview of the user's activity.",
 };
 
 export default function MajPage() {
     return (
-        <article className="flex flex-col gap-10 md:gap-14 min-h-screen pt-24 md:pt-28">
-            <BackButton label="Back to projects" />
-
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="Maj"
-                backgroundColor="#0F766E"
+                backgroundColor={projectColor('/projects/maj')}
                 description="My application journal, a full-stack job application tracker built to solve a real problem during my own job search."
                 tags={[
                     'Next.js',
@@ -52,211 +50,213 @@ export default function MajPage() {
                 ]}
                 role="Developer & Designer"
                 year="2026"
+                links={[
+                    {
+                        label: 'Live demo',
+                        href: 'https://maj.akeflatholm.com',
+                    },
+                    {
+                        label: 'Code on GitHub',
+                        href: 'https://github.com/codingquercus/maj',
+                    },
+                ]}
             />
 
-            <ProjectSection title="Problem">
+            <ProjectSection
+                title="Problem"
+                media={<ProjectImage src={startImage} alt="Maj start page." />}
+            >
                 <ProjectParagraph
                     paragraphs={[
-                        'I was looking for my first job after graduating and needed a way to keep track of my applications.',
+                        'I was looking for my first job after graduating, and I needed a way to keep track of where I had applied.',
                         'Spreadsheets worked but felt clunky. I decided to build something purpose-built, and use it as an opportunity to learn Next.js App Router and Supabase in a real project with auth, a database, and full CRUD.',
                         'The result is a fully responsive full-stack app, testable via a live demo account.',
                     ]}
                 />
-                <ProjectImage src={startImage} alt="Maj start page." />
             </ProjectSection>
 
-            <ProjectSection title="Data model">
+            <ProjectSection
+                title="Data model"
+                mediaFirst
+                media={
+                    <ProjectMockupGrid
+                        mockups={[
+                            {
+                                src: erImage,
+                                alt: 'Entity relationship diagram: a user has many applications, and an application has many contacts and many events.',
+                                caption: 'Entity relationship diagram',
+                            },
+                            {
+                                src: schemaImage,
+                                alt: 'Database schema showing all fields of users, job_applications, contacts and events.',
+                                caption: 'Database schema',
+                            },
+                        ]}
+                        framed
+                    />
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
-                        'The database has four tables: users, job_applications, contacts and events. Each application belongs to a user, and its contacts and events belong to the application.',
-                        'Row Level Security on every table means a user can only read and change their own rows, enforced by the database rather than the client.',
+                        'The database has four tables, users, job_applications, contacts and events. Each application belongs to a user, and each contact and event belongs to an application.',
+                        'Every table has Row Level Security, so a user can only read and change their own data. It is enforced by the database and not the client, so it holds even if someone modifies the frontend code.',
                     ]}
-                />
-                <ProjectMockupGrid
-                    mockups={[
-                        {
-                            src: erImage,
-                            alt: 'Entity relationship diagram: a user has many applications, and an application has many contacts and many events.',
-                            caption: 'Entity relationship diagram',
-                        },
-                        {
-                            src: schemaImage,
-                            alt: 'Database schema showing all fields of users, job_applications, contacts and events.',
-                            caption: 'Database schema',
-                        },
-                    ]}
-                    cols={2}
-                    framed
                 />
             </ProjectSection>
 
             <ProjectSection title="Application list">
                 <ProjectParagraph
                     paragraphs={[
-                        'The list is where most time is spent, so the header with search, filters and New application stays in place while the list scrolls, instead of splitting it into pages.',
-                        "Filter by one or more statuses, by date applied, and export what you need as CSV. Hiding statuses you don't want to see, like a growing list of rejections, is a small thing that can make a job search feel more manageable.",
-                        'On larger screens the list is a table with the role column pinned while it scrolls sideways; on phones each application is a card.',
+                        'The list is where I spent most of my time, so the header with search, filters and the New application button stays in place while scrolling. I chose that over pagination, since splitting the list into pages makes it harder to scan.',
+                        "The user can filter by one or more statuses and by date applied, and export the result as CSV. The status filter also lets the user hide statuses they don't want to see. For a lot of people, a growing list of rejections might create anxiety. Keeping them out of view is a small thing that might make the process feel more manageable.",
+                        'On larger screens the list is a table where the role column stays pinned when scrolling sideways. On phones each application is shown as a card instead.',
                     ]}
                 />
-                <ProjectImage
-                    src={listImage}
-                    alt="Applications list with saved jobs first, then applications by date."
-                    caption="Saved jobs first, each with how long is left to apply"
-                />
-                <ProjectImage
-                    src={dateFilterImage}
-                    alt="Date applied filter open, with quick ranges and a two-month calendar."
-                    caption="Filter on date applied: quick ranges, or pick a start and end date and apply"
-                />
+                <ProjectImageRow>
+                    <ProjectImage
+                        src={listImage}
+                        alt="Applications list with saved jobs first, then applications by date."
+                        caption="Saved jobs at the top, with how many days are left to apply"
+                    />
+                    <ProjectImage
+                        src={dateFilterImage}
+                        alt="Date applied filter open, with quick ranges and a two-month calendar."
+                        caption="The date applied filter, with quick ranges or a custom start and end date"
+                    />
+                </ProjectImageRow>
             </ProjectSection>
 
-            <ProjectSection title="Saving jobs before applying">
+            <ProjectSection title="Adding and saving applications">
                 <ProjectParagraph
                     paragraphs={[
-                        'A job is often found days before you apply. A new entry can be saved for later instead of logged as applied. A saved job has no date applied yet; its deadline is the last day to apply, and the list, calendar and overview remind you as it gets close.',
-                        'When you apply, one click moves it on and dates it today.',
+                        'Instead of navigating to a separate page, a slide-in drawer keeps the user in context. Opening a new page breaks the scanning flow, so the same drawer handles both create and edit without interrupting the overview.',
+                        'I often found a job a few days before I actually applied, and I wanted somewhere to put it in the meantime. So when the user adds a new entry, it can be saved for later instead of logged as applied.',
+                        'A saved job has no date applied yet, but it has a deadline, the last day to apply. The list, calendar and overview all remind the user as the deadline gets closer. Once the user has applied, one click moves it to applied and sets the date to today.',
                     ]}
                 />
-                <ProjectImage
-                    src={newSavedImage}
-                    alt="New application drawer with Saved for later selected and an Apply by date."
-                    caption="Saved for later or already applied, chosen when adding"
-                />
-                <ProjectImage
-                    src={deadlinePassedImage}
-                    alt="A saved job past its deadline, asking whether you applied."
-                    caption="A missed deadline asks what to do instead of deciding for you"
-                />
+                <ProjectImageRow>
+                    <ProjectImage
+                        src={newSavedImage}
+                        alt="New application drawer with Saved for later selected and an Apply by date."
+                        caption="Choosing between saved for later and already applied"
+                    />
+                    <ProjectImage
+                        src={deadlinePassedImage}
+                        alt="A saved job past its deadline, asking whether the user applied."
+                        caption="After the deadline, the app asks whether the user applied"
+                    />
+                </ProjectImageRow>
             </ProjectSection>
 
-            <ProjectSection title="Adding and editing applications">
+            <ProjectSection
+                title="Detail view"
+                mediaFirst
+                media={
+                    <ProjectImage
+                        src={detailImage}
+                        alt="Application detail page with status, events and contacts."
+                        caption="The detail page with status, events, notes and contacts"
+                    />
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
-                        'Instead of navigating to a separate page, a slide-in drawer keeps the user in context. Opening a new page breaks the scanning flow, so editing happens without leaving the list or the application.',
-                        'The same drawer handles both create and edit.',
+                        'Each application has a detail page with its status, the full job description, events, notes and contacts.',
+                        'Status can be changed directly on the detail page, or from the list by clicking the status, which opens the same menu. Either way, no navigation is required. Status updates happen often, especially early in a search, and removing that friction keeps the workflow fast.',
                     ]}
-                />
-            </ProjectSection>
-
-            <ProjectSection title="Detail view">
-                <ProjectParagraph
-                    paragraphs={[
-                        'Each application has a page with its status, the job description, events, notes and contacts.',
-                        'Status can be changed here or straight from the list, with the same menu in both places.',
-                    ]}
-                />
-                <ProjectImage
-                    src={detailImage}
-                    alt="Application detail page with status, events and contacts."
-                    caption="Status, events, notes and contacts on one page"
                 />
             </ProjectSection>
 
             <ProjectSection title="Calendar">
                 <ProjectParagraph
                     paragraphs={[
-                        "The calendar gathers interviews, tests and other events in one place, together with the last day to apply for saved jobs. Beside the month, a list shows what's coming up in the next seven days. Pick a day to see only that day and add to it.",
-                        'Each kind of event has the same colour as its status, so an interview looks the same everywhere in the app. Deadlines are marked with a flag instead of a dot, so they stand out by shape as well as colour, and a legend explains the marks.',
+                        "The calendar collects interviews, tests and other events in one place, together with the deadlines for saved jobs. Next to the month there is a list of what's coming up in the next seven days, and picking a day shows only that day, where a new event can also be added.",
+                        'Each type of event uses the same colour as its matching status, so an interview looks the same everywhere in the app. Deadlines are marked with a flag instead of a dot, so they stand out by shape and not only by colour, and a legend explains what the marks mean.',
                     ]}
                 />
-                <ProjectImage
-                    src={calendarImage}
-                    alt="Calendar with the month on one side and the next seven days on the other."
-                    caption="The month beside the next seven days"
-                />
-                <ProjectImage
-                    src={calendarAddImage}
-                    alt="Add event drawer opened from the calendar, with the picked date filled in."
-                    caption="Events are added for the picked day"
+                <ProjectImageRow>
+                    <ProjectImage
+                        src={calendarImage}
+                        alt="Calendar with the month on one side and the next seven days on the other."
+                        caption="The month next to the coming seven days"
+                    />
+                    <ProjectImage
+                        src={calendarAddImage}
+                        alt="Add event drawer opened from the calendar, with the picked date filled in."
+                        caption="Adding an event to the picked day"
+                    />
+                </ProjectImageRow>
+            </ProjectSection>
+
+            <ProjectSection
+                title="Overview"
+                media={
+                    <ProjectImage
+                        src={overviewImage}
+                        alt="Overview with counts, applications by status, upcoming events and a monthly chart."
+                        caption="The overview with counts, statuses, upcoming events and activity"
+                    />
+                }
+            >
+                <ProjectParagraph
+                    paragraphs={[
+                        'The overview gives a quick picture without having to scan the list. It shows how many applications the user has sent this week and this month, how many are in process, how they are spread across statuses, what is coming up, and their activity over time.',
+                        'In the first version the numbers were display only. Now clicking a status opens the list filtered on that status, and clicking a bar in the chart zooms into that period and shows its applications.',
+                        "The first version also showed the in-process rate, the share of applications that had moved past applied. But replies are mostly out of the user's control, a low percentage can feel like a grade, and the rate even drops the more the user applies. So I replaced it with numbers that count what the user actually does.",
+                    ]}
                 />
             </ProjectSection>
 
-            <ProjectSection title="Overview">
+            <ProjectSection
+                title="On phones"
+                mediaFirst
+                media={
+                    <ProjectMockupGrid
+                        cols={3}
+                        framed
+                        mockups={[
+                            {
+                                src: mobileListImage,
+                                alt: 'Applications as cards on a phone.',
+                                caption: 'Applications',
+                            },
+                            {
+                                src: mobileCalendarImage,
+                                alt: 'Calendar on a phone, with the next seven days below the month.',
+                                caption: 'Calendar',
+                            },
+                            {
+                                src: mobileDetailImage,
+                                alt: 'Application page on a phone.',
+                                caption: 'Application',
+                            },
+                        ]}
+                    />
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
-                        'The overview shows how many applications you have sent, this week and this month, how many are in progress, the spread across statuses, what is coming up and your activity over time.',
-                        'Every number leads somewhere: a status opens the list filtered on it, and a bar in the chart zooms into that period and its applications.',
-                    ]}
-                />
-                <ProjectKeyInsight
-                    introduction="Measure effort, not outcomes."
-                    paragraphs={[
-                        'An earlier version showed the share of applications that had progressed. Replies are mostly out of your control, a low percentage can feel like a grade, and it even drops the more you apply. The numbers now count what you do yourself.',
-                    ]}
-                />
-                <ProjectImage
-                    src={overviewImage}
-                    alt="Overview with counts, applications by status, upcoming events and a monthly chart."
-                    caption="Counts of what you do, status spread, upcoming events and activity"
-                />
-            </ProjectSection>
-
-            <ProjectSection title="On phones">
-                <ProjectParagraph
-                    paragraphs={['Everything works just as well on a phone.']}
-                />
-                <ProjectMockupGrid
-                    cols={3}
-                    framed
-                    mockups={[
-                        {
-                            src: mobileListImage,
-                            alt: 'Applications as cards on a phone.',
-                            caption: 'Applications',
-                        },
-                        {
-                            src: mobileCalendarImage,
-                            alt: 'Calendar on a phone, with the next seven days below the month.',
-                            caption: 'Calendar',
-                        },
-                        {
-                            src: mobileDetailImage,
-                            alt: 'Application page on a phone.',
-                            caption: 'Application',
-                        },
+                        'The whole app is responsive and works just as well on a phone. The list turns into cards, and the calendar shows the coming seven days below the month.',
                     ]}
                 />
             </ProjectSection>
 
             <ProjectSection title="Technical decisions">
-                <ProjectKeyInsight
-                    introduction="Server components fetch data, client components handle interactivity."
-                    paragraphs={[
-                        'Page-level data fetching happens in server components, no loading states, and no useEffect for initial data. Supabase Row Level Security ensures users can only access their own data server-side, even if client-side code is modified.',
-                    ]}
-                />
-                <ProjectKeyInsight
-                    introduction="Optimistic updates with rollback."
-                    paragraphs={[
-                        "Status changes update the UI immediately before the database confirms. The previous status is saved before the update, if the write fails, it's restored. This keeps the interface feeling fast without sacrificing correctness.",
-                    ]}
-                />
+                <ProjectColumns>
+                    <ProjectKeyInsight
+                        introduction="Server components fetch data, and client components handle interactivity."
+                        paragraphs={[
+                            'Page-level data fetching happens in server components, so there are no loading states and no useEffect for initial data.',
+                        ]}
+                    />
+                    <ProjectKeyInsight
+                        introduction="Optimistic updates with rollback."
+                        paragraphs={[
+                            "Status changes update the UI immediately before the database confirms. The previous status is saved before the update, so if the write fails, it's restored. This keeps the interface feeling fast without sacrificing correctness.",
+                        ]}
+                    />
+                </ProjectColumns>
             </ProjectSection>
-
-            <div className="flex flex-row flex-wrap gap-2 md:gap-4">
-                <PillButton href="https://maj.akeflatholm.com" target="_blank">
-                    Live demo
-                    <ExternalLink
-                        size={16}
-                        className="md:w-5 md:h-5"
-                        aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in new tab)</span>
-                </PillButton>
-
-                <PillButton
-                    href="https://github.com/codingquercus/maj"
-                    target="_blank"
-                >
-                    View on GitHub
-                    <ExternalLink
-                        size={16}
-                        className="md:w-5 md:h-5"
-                        aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in new tab)</span>
-                </PillButton>
-            </div>
         </article>
     );
 }

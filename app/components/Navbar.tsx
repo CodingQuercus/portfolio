@@ -5,12 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect, useRef } from 'react';
 
-import PillButton from './PillButton';
 import ThemeToggle from './ThemeToggle';
 import ContactLinks from './ContactLinks';
 import { NAVBAR_DELAY } from './introTimeline';
 import { useIntroMode } from './useIntroMode';
-import { EASE_IN_OUT, EASE_OUT } from './motionTokens';
+import { EASE_OUT } from './motionTokens';
 
 type NavLink = {
     href: string;
@@ -22,6 +21,15 @@ const navLinks: NavLink[] = [
     { href: '/projects', label: 'Projects' },
     { href: '/about', label: 'About' },
 ];
+
+// Same underline as the site's other text links: none at rest, a faint one on
+// hover and a solid one on the current page, fading rather than growing.
+const NAV_LINK =
+    'underline decoration-1 underline-offset-8 transition-colors duration-300';
+
+// Case-study pages count as Projects.
+const isActiveLink = (href: string, pathname: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -57,19 +65,15 @@ export default function Navbar() {
         };
     }, [isOpen]);
 
-    const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-        e.preventDefault();
-        document.getElementById('contact')?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start',
-        });
-    };
-
     const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
         setIsOpen(false);
         if (pathname === '/') {
             e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Jump instead of gliding for visitors who ask for less motion.
+            const reduce = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+            window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
         }
     };
 
@@ -91,71 +95,50 @@ export default function Navbar() {
                           }
                         : { duration: 0 }
                 }
-                className="fixed z-50 top-0 inset-x-0 bg-background border-b border-foreground/10"
+                className="fixed z-50 top-0 inset-x-0 h-(--nav-height) bg-background border-b border-foreground/10"
                 aria-label="Main navigation"
             >
-                <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-12 py-4 flex items-center justify-between">
-                    <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        transition={{ duration: 0.5, ease: EASE_IN_OUT }}
+                <div className="max-w-7xl h-full mx-auto px-4 md:px-8 lg:px-12 flex items-center justify-between">
+                    {/* The ÅF shape is centred in a 48px tap area; the negative
+                        margin keeps its left edge in line with the page. */}
+                    <Link
+                        href="/"
+                        className="flex items-center justify-center size-12 -ml-[4.69px] transition-opacity duration-300 hover:opacity-60"
+                        onClick={handleLogoClick}
+                        aria-label="Go to home page"
                     >
-                        <Link
-                            href="/"
-                            className="font-semibold text-lg"
-                            onClick={handleLogoClick}
-                            aria-label="Go to home page"
+                        <svg
+                            width="38.62"
+                            height="31.4"
+                            viewBox="0 0 38.62 31.4"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
                         >
-                            <svg
-                                width="48"
-                                height="48"
-                                viewBox="0 0 48 32"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M-0.000890642 31.3926L9.98311 8.99258H15.1031L25.1191 31.3926H19.6791L11.4871 11.6166H13.5351L5.31111 31.3926H-0.000890642ZM4.99111 26.5926L6.36711 22.6566H17.8871L19.2951 26.5926H4.99111ZM12.5111 7.74458C11.7858 7.74458 11.1138 7.57391 10.4951 7.23258C9.89778 6.86991 9.42844 6.40058 9.08711 5.82458C8.74578 5.24858 8.57511 4.59791 8.57511 3.87258C8.57511 3.16858 8.74578 2.52858 9.08711 1.95258C9.42844 1.35524 9.89778 0.885909 10.4951 0.544577C11.1138 0.18191 11.7858 0.000576019 12.5111 0.000576019C13.2791 0.000576019 13.9618 0.18191 14.5591 0.544577C15.1564 0.885909 15.6258 1.35524 15.9671 1.95258C16.3298 2.52858 16.5111 3.16858 16.5111 3.87258C16.5111 4.59791 16.3298 5.24858 15.9671 5.82458C15.6258 6.40058 15.1564 6.86991 14.5591 7.23258C13.9618 7.57391 13.2791 7.74458 12.5111 7.74458ZM12.5431 5.82458C13.0978 5.82458 13.5564 5.64324 13.9191 5.28058C14.2818 4.91791 14.4631 4.45924 14.4631 3.90458C14.4631 3.32858 14.2818 2.85924 13.9191 2.49658C13.5564 2.11258 13.0871 1.92058 12.5111 1.92058C11.9778 1.92058 11.5191 2.10191 11.1351 2.46458C10.7724 2.82724 10.5911 3.29658 10.5911 3.87258C10.5911 4.44858 10.7724 4.91791 11.1351 5.28058C11.5191 5.64324 11.9884 5.82458 12.5431 5.82458ZM21.6831 31.3926V8.99258H38.6111V13.1526H26.8671V31.3926H21.6831ZM26.4831 23.2326V19.0726H37.2351V23.2326H26.4831Z"
-                                    fill="currentColor"
-                                />
-                            </svg>
-                        </Link>
-                    </motion.div>
+                            <path
+                                d="M-0.000890642 31.3926L9.98311 8.99258H15.1031L25.1191 31.3926H19.6791L11.4871 11.6166H13.5351L5.31111 31.3926H-0.000890642ZM4.99111 26.5926L6.36711 22.6566H17.8871L19.2951 26.5926H4.99111ZM12.5111 7.74458C11.7858 7.74458 11.1138 7.57391 10.4951 7.23258C9.89778 6.86991 9.42844 6.40058 9.08711 5.82458C8.74578 5.24858 8.57511 4.59791 8.57511 3.87258C8.57511 3.16858 8.74578 2.52858 9.08711 1.95258C9.42844 1.35524 9.89778 0.885909 10.4951 0.544577C11.1138 0.18191 11.7858 0.000576019 12.5111 0.000576019C13.2791 0.000576019 13.9618 0.18191 14.5591 0.544577C15.1564 0.885909 15.6258 1.35524 15.9671 1.95258C16.3298 2.52858 16.5111 3.16858 16.5111 3.87258C16.5111 4.59791 16.3298 5.24858 15.9671 5.82458C15.6258 6.40058 15.1564 6.86991 14.5591 7.23258C13.9618 7.57391 13.2791 7.74458 12.5111 7.74458ZM12.5431 5.82458C13.0978 5.82458 13.5564 5.64324 13.9191 5.28058C14.2818 4.91791 14.4631 4.45924 14.4631 3.90458C14.4631 3.32858 14.2818 2.85924 13.9191 2.49658C13.5564 2.11258 13.0871 1.92058 12.5111 1.92058C11.9778 1.92058 11.5191 2.10191 11.1351 2.46458C10.7724 2.82724 10.5911 3.29658 10.5911 3.87258C10.5911 4.44858 10.7724 4.91791 11.1351 5.28058C11.5191 5.64324 11.9884 5.82458 12.5431 5.82458ZM21.6831 31.3926V8.99258H38.6111V13.1526H26.8671V31.3926H21.6831ZM26.4831 23.2326V19.0726H37.2351V23.2326H26.4831Z"
+                                fill="currentColor"
+                            />
+                        </svg>
+                    </Link>
 
-                    <div className="hidden md:flex items-center gap-12">
-                        {navLinks.map((link) => (
-                            <motion.div
-                                key={link.href}
-                                className="relative w-fit"
-                                whileHover="hover"
-                                initial="rest"
-                                animate="rest"
-                            >
-                                <Link href={link.href} className="text-base">
+                    <div className="hidden md:flex items-center gap-8">
+                        {navLinks.map((link) => {
+                            const isActive = isActiveLink(link.href, pathname);
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    aria-current={isActive ? 'page' : undefined}
+                                    className={`text-base ${NAV_LINK} ${
+                                        isActive
+                                            ? 'decoration-foreground'
+                                            : 'decoration-transparent hover:decoration-foreground/40'
+                                    }`}
+                                >
                                     {link.label}
                                 </Link>
-                                <motion.span
-                                    variants={{
-                                        rest: {
-                                            width:
-                                                pathname === link.href
-                                                    ? '100%'
-                                                    : 0,
-                                        },
-                                        hover: { width: '100%' },
-                                    }}
-                                    transition={{
-                                        duration: 0.5,
-                                        ease: EASE_IN_OUT,
-                                    }}
-                                    className="absolute left-0 -bottom-1 h-0.5 bg-foreground"
-                                />
-                            </motion.div>
-                        ))}
-                        <PillButton
-                            href="#contact"
-                            onClick={handleContactClick}
-                        >
-                            Contact
-                        </PillButton>
+                            );
+                        })}
                         <ThemeToggle />
                     </div>
 
@@ -208,7 +191,7 @@ export default function Navbar() {
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.4, ease: EASE_OUT }}
                             onClick={() => setIsOpen(false)}
-                            className="fixed inset-x-0 top-20 bottom-0 bg-black/40 z-40 md:hidden"
+                            className="fixed inset-x-0 top-(--nav-height) bottom-0 bg-black/40 z-40 md:hidden"
                             aria-hidden="true"
                         />
 
@@ -221,7 +204,7 @@ export default function Navbar() {
                                 duration: 0.5,
                                 ease: EASE_OUT,
                             }}
-                            className="fixed top-20 bottom-0 right-0 w-4/5 max-w-sm bg-background border-l border-foreground/10 z-40 md:hidden flex flex-col justify-between gap-8 px-6 pt-8 pb-8 overflow-y-auto"
+                            className="fixed top-(--nav-height) bottom-0 right-0 w-4/5 max-w-sm bg-background border-l border-foreground/10 z-40 md:hidden flex flex-col justify-between gap-8 px-6 pt-8 pb-8 overflow-y-auto"
                             id="mobile-menu"
                             role="dialog"
                             aria-modal="true"
@@ -229,10 +212,10 @@ export default function Navbar() {
                         >
                             <ul className="flex flex-col gap-1">
                                 {navLinks.map((link) => {
-                                    const isActive =
-                                        link.href === '/'
-                                            ? pathname === '/'
-                                            : pathname.startsWith(link.href);
+                                    const isActive = isActiveLink(
+                                        link.href,
+                                        pathname
+                                    );
                                     return (
                                         <li key={link.href}>
                                             <Link
@@ -243,10 +226,10 @@ export default function Navbar() {
                                                         : undefined
                                                 }
                                                 onClick={() => setIsOpen(false)}
-                                                className={`inline-block text-lg py-2 ${
+                                                className={`inline-block text-lg py-2 ${NAV_LINK} ${
                                                     isActive
-                                                        ? 'underline underline-offset-8 decoration-2'
-                                                        : ''
+                                                        ? 'decoration-foreground'
+                                                        : 'decoration-transparent'
                                                 }`}
                                             >
                                                 {link.label}

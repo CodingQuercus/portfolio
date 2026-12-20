@@ -3,5 +3,5 @@ type SectionTitleProps = {
 };
 
 export default function ProjectSectionTitle({ title }: SectionTitleProps) {
-    return <h2 className="type-h2">{title}</h2>;
+    return <h2 className="type-heading">{title}</h2>;
 }

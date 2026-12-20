@@ -1,21 +1,21 @@
-import { READING_WIDTH } from './readingWidth';
+import { READING_WIDTH } from '../layoutTokens';
 type ProjectKeyInsightProps = {
     introduction: string;
     paragraphs: string[];
 };
 
+// A point worth its own heading inside a section: a subheading and its text,
+// with no box around it.
 export default function ProjectKeyInsight({
     introduction,
     paragraphs,
 }: ProjectKeyInsightProps) {
     return (
-        <div
-            className={`flex flex-col gap-2 ${READING_WIDTH} bg-surface rounded-2xl px-6 md:px-8 py-5 md:py-6`}
-        >
-            <h3 className="type-h3">{introduction}</h3>
+        <div className={`flex flex-col gap-2 ${READING_WIDTH}`}>
+            <h3 className="type-subheading">{introduction}</h3>
             <div className="flex flex-col gap-3">
                 {paragraphs.map((paragraph, i) => (
-                    <p key={i} className="type-reading">
+                    <p key={i} className="type-body">
                         {paragraph}
                     </p>
                 ))}

@@ -25,7 +25,7 @@ export const projectList: ProjectSummary[] = [
         title: 'Maj',
         backgroundColor: '#0F766E',
         description:
-            'A full-stack job application tracker built to solve a real problem during my own job search.',
+            'My application journal, a full-stack job application tracker built to solve a real problem during my own job search.',
         href: '/projects/maj',
         tags: ['Next.js', 'Supabase', 'Tailwind CSS', 'Recharts'],
         shortTags: ['Next.js', 'Supabase', 'Tailwind CSS', 'Recharts'],
@@ -59,7 +59,7 @@ export const projectList: ProjectSummary[] = [
     },
     {
         title: 'aWAre',
-        backgroundColor: '#137F5C',
+        backgroundColor: '#106681',
         description:
             'A safety app developed in collaboration with marketing students at Edith Cowan University in Perth, providing users with hazard alerts and local community posts across Western Australia.',
         href: '/projects/aware',
@@ -81,12 +81,12 @@ export const projectList: ProjectSummary[] = [
     },
     {
         title: 'BouldR',
-        backgroundColor: '#B45309',
+        backgroundColor: '#258047',
         description:
-            'A native Android app for climbers who want to log routes, track progress and review their sessions.',
+            'A bouldering log for iOS and Android, for climbers who want to keep track of their projects, attempts and sends.',
         href: '/projects/bouldr',
-        tags: ['Jetpack Compose', 'Room', 'MVVM', 'CameraX'],
-        shortTags: ['Jetpack Compose', 'Room', 'MVVM', 'CameraX'],
+        tags: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+        shortTags: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
     },
     {
         title: "Sketch'N'Guess",
@@ -111,7 +111,14 @@ export const projectList: ProjectSummary[] = [
         description:
             'A web-based mobile game developed in collaboration with a company using the Design-Build-Test method, combining gamification with brand marketing and resulting in 2,500 play sessions over two days.',
         href: '/projects/fikaspelet',
-        tags: ['React', 'ASP .NET Core', 'Phaser'],
-        shortTags: ['React', 'ASP .NET Core', 'Phaser'],
+        tags: ['React', 'ASP.NET Core', 'Phaser'],
+        shortTags: ['React', 'ASP.NET Core', 'Phaser'],
     },
 ];
+
+// A case study's header uses the same colour as its card.
+export function projectColor(href: string): string {
+    const project = projectList.find((p) => p.href === href);
+    if (!project) throw new Error(`No project in projectList for ${href}`);
+    return project.backgroundColor;
+}

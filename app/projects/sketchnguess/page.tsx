@@ -1,12 +1,14 @@
 import { Metadata } from 'next';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
-import BackButton from '@/app/components/projects/BackButton';
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
-import ProjectMockupGrid from '@/app/components/projects/ProjectMockupGrid';
+import ProjectPhoneStrip from '@/app/components/projects/ProjectPhoneStrip';
+import { type Mockup } from '@/app/components/projects/ProjectMockupGrid';
 import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
-import PillButton from '@/app/components/PillButton';
+import ProjectSteps from '@/app/components/projects/ProjectSteps';
 
 import iphoneStart from '@/public/sng/sng_i_start.png';
 import iphoneCreate from '@/public/sng/sng_i_create.png';
@@ -31,22 +33,153 @@ import androidChat from '@/public/sng/sng_a_chat.png';
 import androidCorrect from '@/public/sng/sng_a_correct_guess.png';
 import androidLeaderboard from '@/public/sng/sng_a_leaderboard.png';
 
-import { ExternalLink } from 'lucide-react';
-
 export const metadata: Metadata = {
     title: "Sketch'N'Guess",
     description:
         'A GPS-based multiplayer drawing and guessing game for mobile, developed during a design sprint using React Native, Node.js and Socket.io for real-time communication.',
 };
 
+// The iOS screenshots are a little wider than the Android ones. This shape
+// sits between the two, so phones keep one size and each loses about 1%.
+const PHONE_RATIO = '9/18.65';
+
+// The game from start to finish, one step at a time.
+const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
+    {
+        title: 'Creating and joining a game',
+        paragraphs: [
+            'The host sets up the game by choosing the canvas size, round duration, number of rounds and their nickname. The server generates a lobby code. Other players join by entering the code and a nickname.',
+        ],
+        phones: [
+            {
+                src: iphoneCreate,
+                alt: 'iOS create screen showing a map with a canvas boundary and canvas size options.',
+                caption: 'Setting up the canvas on iOS',
+            },
+            {
+                src: iphoneCreate2,
+                alt: 'iOS create screen showing a map preview, canvas size set to 50x50, duration set to 3 minutes, rounds set to 5, nickname field filled with Oak, plus Back and Create buttons.',
+                caption: 'Setting up the game on iOS',
+            },
+            {
+                src: iphoneLobby,
+                alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with player OAK on 0 points, and Leave and Start buttons.',
+                caption: 'The created lobby on iOS',
+            },
+            {
+                src: androidJoin,
+                alt: 'Android join screen showing an empty form with fields for Lobby Code and Nickname, plus Back and Join buttons.',
+                caption: 'Joining a game on Android',
+            },
+            {
+                src: androidJoin2,
+                alt: 'Android join screen showing the join form filled in with lobby code Q286O5 and nickname Oak2.',
+                caption: 'Join details filled in on Android',
+            },
+        ],
+    },
+    {
+        title: 'Starting a round',
+        paragraphs: [
+            'Once everyone is in, the lobby shows a live leaderboard that updates after each round. The host starts each round when ready, and the server then randomly assigns who draws and gives them a word.',
+        ],
+        phones: [
+            {
+                src: iphoneLobby2,
+                alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with players OAK and OAK2 both on 0 points, and Leave and Start buttons.',
+                caption: 'Lobby on iOS',
+            },
+            {
+                src: androidLobby,
+                alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with players OAK and OAK2 both on 0 points, and a Leave button.',
+                caption: 'Lobby on Android',
+            },
+            {
+                src: iphoneGamestart,
+                alt: 'iOS lobby screen showing the countdown overlay with the number 4, room code Q28605, and players OAK and OAK2 both on 0 points.',
+                caption: 'Countdown before a round on iOS',
+            },
+            {
+                src: androidGamestart,
+                alt: 'Android lobby screen showing the countdown overlay with the number 4 before the round starts.',
+                caption: 'Countdown before a round on Android',
+            },
+            {
+                src: iphoneLeaderboard,
+                alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and Leave and Start buttons.',
+                caption: 'Updated leaderboard on iOS',
+            },
+            {
+                src: androidLeaderboard,
+                alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and a Leave button.',
+                caption: 'Updated leaderboard on Android',
+            },
+        ],
+    },
+    {
+        title: 'Drawing',
+        paragraphs: [
+            'The drawer sees their word and starts moving. GPS coordinates stream in real time to the server and out to all connected guessers, rendered as polylines on a blank map canvas. The drawer can adjust brush size, color and undo strokes while moving.',
+        ],
+        phones: [
+            {
+                src: androidDraw,
+                alt: 'Android draw screen showing the word BOX, an empty map canvas, drawing tools for brush size, stroke style, undo, and color, plus a To Lobby button.',
+                caption: 'Drawing in progress on Android',
+            },
+            {
+                src: androidDraw2,
+                alt: 'Android draw screen showing the word BOX with a slightly larger brush size selected on the drawing tools panel.',
+                caption: 'Drawing further along on Android',
+            },
+        ],
+    },
+    {
+        title: 'Guessing',
+        paragraphs: [
+            'Guessers see the drawing appear stroke by stroke and type their guesses into the chat. Every message is checked server-side. A correct guess ends the round immediately, awards points to both the guesser and the drawer, and notifies all players.',
+        ],
+        phones: [
+            {
+                src: iphoneGuess,
+                alt: 'iOS guess screen showing a partial GPS-traced shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
+                caption: 'Watching the drawing appear on iOS',
+            },
+            {
+                src: iphoneGuess2,
+                alt: 'iOS guess screen showing a near-complete GPS-traced box shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
+                caption: 'Guessing on iOS',
+            },
+            {
+                src: iphoneChat,
+                alt: 'iOS draw screen showing the word BOX, a chat message from OAK2 reading HOUSE on the map canvas, drawing tools for brush size, stroke style, undo, and color, plus a To Lobby button.',
+                caption: 'Chat with guesses on iOS',
+            },
+            {
+                src: androidChat,
+                alt: 'Android guess screen showing the map canvas, a chat message from OAK2 reading HOUSE, a text input for guesses, a Guess button, and a To Lobby button.',
+                caption: 'Chat with guesses on Android',
+            },
+            {
+                src: iphoneCorrect,
+                alt: 'iOS guess screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX, with the guess input and buttons faded in the background.',
+                caption: 'A correct guess on iOS',
+            },
+            {
+                src: androidCorrect,
+                alt: 'Android draw screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX.',
+                caption: 'A correct guess on Android',
+            },
+        ],
+    },
+];
+
 export default function SketchPage() {
     return (
-        <article className="flex flex-col gap-10 md:gap-14 min-h-screen pt-24 md:pt-28">
-            <BackButton label="Back to projects" />
-
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="Sketch'N'Guess"
-                backgroundColor="#D11F70"
+                backgroundColor={projectColor('/projects/sketchnguess')}
                 description="A GPS-based multiplayer drawing and guessing game for mobile, developed during a design sprint using React Native, Node.js and Socket.io for real-time communication."
                 tags={[
                     'Mobile Development',
@@ -59,185 +192,63 @@ export default function SketchPage() {
                 ]}
                 role="Developer & Designer"
                 year="2024"
+                links={[
+                    {
+                        label: 'App code on GitHub',
+                        href: 'https://github.com/codingquercus/sng-app',
+                    },
+                    {
+                        label: 'Server code on GitHub',
+                        href: 'https://github.com/codingquercus/sng-server',
+                    },
+                ]}
             />
 
             <ProjectSection title="Problem">
                 <ProjectParagraph
                     paragraphs={[
-                        "The brief was to build a mobile app where users paint on a geographic canvas using their GPS position. We turned that into a multiplayer game: one player draws a word by physically moving outdoors, while everyone else tries to guess what they're drawing in real time, a mobile Pictionary where your route is the pen.",
+                        "The brief was to build a mobile app where users paint on a geographic canvas using their GPS position. We turned that into a multiplayer game: one player draws a word by physically moving outdoors, while everyone else tries to guess what they're drawing in real time, a mobile Pictionary where the drawer's route is the pen.",
                     ]}
                 />
             </ProjectSection>
 
-            <ProjectSection title="What we built">
+            <ProjectSection
+                title="What we built"
+                media={
+                    <ProjectPhoneStrip
+                        aspectRatio={PHONE_RATIO}
+                        phones={[
+                            {
+                                src: iphoneStart,
+                                alt: "iOS home screen showing the Sketch'N'Guess logo with Join, Create and Rules buttons.",
+                                caption: 'Home screen on iOS',
+                            },
+                            {
+                                src: androidStart,
+                                alt: "Android home screen showing the Sketch'N'Guess logo with Join, Create and Rules buttons.",
+                                caption: 'Home screen on Android',
+                            },
+                        ]}
+                    />
+                }
+                below={
+                    <ProjectSteps
+                        steps={steps.map(({ phones, ...step }) => ({
+                            ...step,
+                            media: (
+                                <ProjectPhoneStrip
+                                    aspectRatio={PHONE_RATIO}
+                                    phones={phones}
+                                />
+                            ),
+                        }))}
+                    />
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
                         'The full flow runs on iOS and Android from a single React Native codebase, communicating with a shared Node.js server via Socket.io. Every step, from creating a game to the final leaderboard, is handled by the server in real time.',
                     ]}
-                />
-
-                <ProjectMockupGrid
-                    cols={5}
-                    aspectRatio="9/19"
-                    mockups={[
-                        {
-                            src: iphoneStart,
-                            alt: "iOS home screen showing the Sketch'N'Guess logo with Join, Create and Rules buttons.",
-                            caption: 'iOS — Home screen',
-                        },
-                        {
-                            src: androidStart,
-                            alt: "Android home screen showing the Sketch'N'Guess logo with Join, Create and Rules buttons.",
-                            caption: 'Android — Home screen',
-                        },
-                    ]}
-                />
-
-                <ProjectParagraph
-                    paragraphs={[
-                        'The host sets up the game, canvas size, round duration and their nickname. The server generates a lobby code. Other players join by entering the code and a nickname.',
-                    ]}
-                />
-
-                <ProjectMockupGrid
-                    mockups={[
-                        {
-                            src: iphoneCreate,
-                            alt: 'iOS create screen showing a map with a canvas boundary and canvas size options.',
-                            caption: 'iOS — Create: Setup of canvas',
-                        },
-                        {
-                            src: iphoneCreate2,
-                            alt: 'iOS create screen showing a map preview, canvas size set to 50x50, duration set to 3 minutes, rounds set to 5, nickname field filled with Oak, plus Back and Create buttons.',
-                            caption: 'iOS — Create: Setup of game settings',
-                        },
-                        {
-                            src: iphoneLobby,
-                            alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with player OAK on 0 points, and Leave and Start buttons.',
-                            caption: 'iOS — Created lobby',
-                        },
-                        {
-                            src: androidJoin,
-                            alt: 'Android join screen showing an empty form with fields for Lobby Code and Nickname, plus Back and Join buttons.',
-                            caption: 'Android — Join popup',
-                        },
-                        {
-                            src: androidJoin2,
-                            alt: 'Android join screen showing the join form filled in with lobby code Q286O5 and nickname Oak2.',
-                            caption: 'Android — Entered information',
-                        },
-                    ]}
-                    cols={5}
-                    aspectRatio="9/19"
-                />
-
-                <ProjectParagraph
-                    paragraphs={[
-                        'Once everyone is in, the lobby shows a live leaderboard that updates after each round. The host starts each round when ready, the server then randomly assigns who draws and gives them a word',
-                    ]}
-                />
-
-                <ProjectMockupGrid
-                    mockups={[
-                        {
-                            src: iphoneLobby2,
-                            alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with players OAK and OAK2 both on 0 points, and Leave and Start buttons.',
-                            caption: 'iOS — Lobby',
-                        },
-                        {
-                            src: androidLobby,
-                            alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with players OAK and OAK2 both on 0 points, and a Leave button.',
-                            caption: 'Android — Lobby',
-                        },
-                        {
-                            src: iphoneGamestart,
-                            alt: 'iOS lobby screen showing the countdown overlay with the number 4, room code Q28605, and players OAK and OAK2 both on 0 points.',
-                            caption: 'iOS — Countdown before round',
-                        },
-                        {
-                            src: androidGamestart,
-                            alt: 'Android lobby screen showing the countdown overlay with the number 4 before the round starts.',
-                            caption: 'Android — Countdown before round',
-                        },
-                    ]}
-                    cols={5}
-                    aspectRatio="9/19"
-                />
-
-                <ProjectParagraph
-                    paragraphs={[
-                        'The drawer sees their word and starts moving. GPS coordinates stream in real time to the server and out to all connected guessers, rendered as polylines on a blank map canvas. The drawer can adjust brush size, color and undo strokes while moving.',
-                    ]}
-                />
-
-                <ProjectMockupGrid
-                    mockups={[
-                        {
-                            src: androidDraw,
-                            alt: 'Android draw screen showing the word BOX, an empty map canvas, drawing tools for brush size, stroke style, undo, and color, plus a To Lobby button.',
-                            caption: 'Android — Drawing in progress',
-                        },
-                        {
-                            src: androidDraw2,
-                            alt: 'Android draw screen showing the word BOX with a slightly larger brush size selected on the drawing tools panel.',
-                            caption: 'Android — Drawing further along',
-                        },
-                        {
-                            src: iphoneGuess,
-                            alt: 'iOS guess screen showing a partial GPS-traced shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
-                            caption: 'iOS — Watching the drawing appear',
-                        },
-                        {
-                            src: iphoneGuess2,
-                            alt: 'iOS guess screen showing a near-complete GPS-traced box shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
-                            caption: 'iOS — Guessing',
-                        },
-                    ]}
-                    cols={5}
-                    aspectRatio="9/19"
-                />
-
-                <ProjectParagraph
-                    paragraphs={[
-                        'Guessers see the drawing appear stroke by stroke and type their guesses into the chat. Every message is checked server-side, a correct guess ends the round immediately, awards points to both the guesser and the drawer, and notifies all players.',
-                    ]}
-                />
-
-                <ProjectMockupGrid
-                    mockups={[
-                        {
-                            src: iphoneChat,
-                            alt: 'iOS draw screen showing the word BOX, a chat message from OAK2 reading HOUSE on the map canvas, drawing tools for brush size, stroke style, undo, and color, plus a To Lobby button.',
-                            caption: 'iOS — Chat with guesses',
-                        },
-                        {
-                            src: androidChat,
-                            alt: 'Android guess screen showing the map canvas, a chat message from OAK2 reading HOUSE, a text input for guesses, a Guess button, and a To Lobby button.',
-                            caption: 'Android — Chat with guesses',
-                        },
-                        {
-                            src: iphoneCorrect,
-                            alt: 'iOS guess screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX, with the guess input and buttons faded in the background.',
-                            caption: 'iOS — Correct guess',
-                        },
-                        {
-                            src: androidCorrect,
-                            alt: 'Android draw screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX.',
-                            caption: 'Android — Correct guess',
-                        },
-                        {
-                            src: iphoneLeaderboard,
-                            alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and Leave and Start buttons.',
-                            caption: 'iOS — Updated leaderboard',
-                        },
-                        {
-                            src: androidLeaderboard,
-                            alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and a Leave button.',
-                            caption: 'Android — Updated leaderboard',
-                        },
-                    ]}
-                    cols={6}
-                    aspectRatio="9/19"
                 />
             </ProjectSection>
 
@@ -245,7 +256,7 @@ export default function SketchPage() {
                 <ProjectKeyInsight
                     introduction="My main focus was the Node.js server and the chat function."
                     paragraphs={[
-                        'The server handles all game logic. Creating and joining games, assigning the drawer and word, distributing roles to connected clients, and managing the full session state via Socket.io. The chat doubles as the guessing mechanism: incoming messages are checked against the correct word server-side, and a correct guess ends the round and distributes points. Beyond the server, I contributed across the project where needed.',
+                        'The server handles all game logic: creating and joining games, assigning the drawer and word, distributing roles to connected clients, and managing the full session state via Socket.io. The chat doubles as the guessing mechanism: incoming messages are checked against the correct word server-side, and a correct guess ends the round and distributes points. Beyond the server, I contributed across the project where needed.',
                     ]}
                 />
             </ProjectSection>
@@ -258,33 +269,6 @@ export default function SketchPage() {
                     ]}
                 />
             </ProjectSection>
-
-            <div className="flex flex-row flex-wrap gap-2 md:gap-4">
-                <PillButton
-                    href="https://github.com/codingquercus/sng-app"
-                    target="_blank"
-                >
-                    View Client Code on GitHub
-                    <ExternalLink
-                        size={16}
-                        className="md:w-5 md:h-5"
-                        aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in new tab)</span>
-                </PillButton>
-                <PillButton
-                    href="https://github.com/codingquercus/sng-server"
-                    target="_blank"
-                >
-                    View Server Code on GitHub
-                    <ExternalLink
-                        size={16}
-                        className="md:w-5 md:h-5"
-                        aria-hidden="true"
-                    />
-                    <span className="sr-only">(opens in new tab)</span>
-                </PillButton>
-            </div>
         </article>
     );
 }

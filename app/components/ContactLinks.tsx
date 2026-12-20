@@ -16,21 +16,18 @@ const socials = [
     { href: 'https://github.com/CodingQuercus', label: 'GitHub', Icon: Github },
 ];
 
-// Email, socials and CV: used in the footer and the mobile menu.
+// Email, socials and CV: used in the footer and the mobile menu. In the footer
+// the email is one step below the Contact title.
 export default function ContactLinks({ compact }: ContactLinksProps) {
     return (
-        <div
-            className={`flex flex-col ${compact ? 'gap-3' : 'gap-4 md:gap-6'}`}
-        >
+        <div className={`flex flex-col ${compact ? 'gap-3' : 'gap-4'}`}>
             <a
                 href="mailto:hello@akeflatholm.com"
-                className={`${compact ? 'type-body' : 'type-h2'} w-fit break-all ${TEXT_LINK}`}
+                className={`${compact ? 'type-body' : 'type-heading'} w-fit break-all ${TEXT_LINK}`}
             >
                 hello@akeflatholm.com
             </a>
-            <ul
-                className={`flex flex-row flex-wrap gap-x-6 gap-y-2 ${compact ? 'type-body' : 'type-body'}`}
-            >
+            <ul className="flex flex-row flex-wrap gap-x-6 gap-y-2 type-body">
                 {socials.map(({ href, label, Icon }) => (
                     <li key={href}>
                         <a

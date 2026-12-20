@@ -1,25 +1,29 @@
 import { Metadata } from 'next';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
-import BackButton from '@/app/components/projects/BackButton';
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
-import ProjectProcessList from '@/app/components/projects/ProjectProcessList';
+import ProjectPhases from '@/app/components/projects/ProjectPhases';
+import {
+    HeartHandshake,
+    Lightbulb,
+    MonitorSmartphone,
+    Target,
+    Users,
+} from 'lucide-react';
 import ProjectMockupGrid from '@/app/components/projects/ProjectMockupGrid';
 import ProjectStatRow from '@/app/components/projects/ProjectStatRow';
 import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
-import PillButton from '@/app/components/PillButton';
+import ProjectColumns from '@/app/components/projects/ProjectColumns';
 
-import methodImage from '@/public/thesis/thesis_method.png';
 import mockup1 from '@/public/thesis/thesis_mockup_1.png';
 import mockup2 from '@/public/thesis/thesis_mockup_2.png';
 import mockup3 from '@/public/thesis/thesis_mockup_3.png';
 import mockup4 from '@/public/thesis/thesis_mockup_4.png';
 import mockup5 from '@/public/thesis/thesis_mockup_5.png';
 import mockup6 from '@/public/thesis/thesis_mockup_6.png';
-
-import { ExternalLink } from 'lucide-react';
-import ProjectImage from '@/app/components/projects/ProjectImage';
 
 export const metadata: Metadata = {
     title: 'M.Sc. Thesis',
@@ -29,12 +33,11 @@ export const metadata: Metadata = {
 
 export default function ThesisPage() {
     return (
-        <article className="flex flex-col gap-10 md:gap-14 min-h-screen pt-24 md:pt-28">
-            <BackButton label="Back to projects" />
-
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="Designing Trustworthy CUIs for Reliable Information Retrieval"
-                backgroundColor="#0B6FC2"
+                longTitle
+                backgroundColor={projectColor('/projects/thesis')}
                 description="A design thinking study exploring how conversational interfaces can be designed to support reliable, AI-driven information retrieval in quality management systems, with a focus on transparency and user trust."
                 tags={[
                     'M.Sc. Thesis',
@@ -46,6 +49,12 @@ export default function ThesisPage() {
                 ]}
                 role="UX Researcher & Designer"
                 year="2025"
+                links={[
+                    {
+                        label: 'Read the full thesis',
+                        href: 'https://urn.kb.se/resolve?urn=urn:nbn:se:umu:diva-249334',
+                    },
+                ]}
             />
 
             <ProjectSection title="Problem">
@@ -58,36 +67,49 @@ export default function ThesisPage() {
             </ProjectSection>
 
             <ProjectSection title="Process">
-                <ProjectImage
-                    src={methodImage}
-                    alt="The design thinking process and its five phases empathize, define, ideate, prototype and test."
-                />
-                <ProjectProcessList
-                    steps={[
+                <ProjectPhases
+                    label="The design thinking process"
+                    loopLast
+                    phases={[
                         {
-                            title: 'Empathize: Interviews',
+                            name: 'Empathize',
+                            color: '#1565C0',
+                            Icon: HeartHandshake,
+                            title: 'Interviews',
                             information:
                                 'Semi-structured interviews were conducted with 3 end users and 2 AM System employees to understand current workflows, pain points, and attitudes toward AI-assisted search.',
                         },
                         {
-                            title: 'Define: Thematic Analysis & User Need Statements',
+                            name: 'Define',
+                            color: '#15803D',
+                            Icon: Target,
+                            title: 'Thematic analysis & user need statements',
                             information:
                                 'A thematic analysis of the interview data resulted in 6 themes and 7 user need statements. Key themes included transparency enables trust, reliability through metadata, and efficiency as a motivator.',
                         },
                         {
-                            title: 'Ideate: HMW Questions & Brainstorming',
+                            name: 'Ideate',
+                            color: '#C2410C',
+                            Icon: Lightbulb,
+                            title: 'HMW questions & brainstorming',
                             information:
                                 'The user need statements were reframed into How Might We questions to create actionable design challenges. The ideation was conducted individually due to project constraints, which focused the output but limited the breadth of ideas explored. Solutions centered on source visibility, metadata display, role-based filtering, and multiple document formats.',
                         },
                         {
-                            title: 'Prototype: LoFi → HiFi in Figma',
+                            name: 'Prototype',
+                            color: '#C81E1E',
+                            Icon: MonitorSmartphone,
+                            title: 'LoFi to HiFi in Figma',
                             information:
                                 'Two prototype iterations were created in Figma. LoFi testing revealed issues with navigation, visual density, and response length, which were addressed in the HiFi iteration. AI responses were simulated through Figma rather than a live implementation, which kept the focus on interface design and trust independent of AI variability.',
                         },
                         {
-                            title: 'Test: Two rounds of moderated usability testing',
+                            name: 'Test',
+                            color: '#8B0A0A',
+                            Icon: Users,
+                            title: 'Two rounds of moderated usability testing',
                             information:
-                                'Two rounds of moderated usability testing were conducted. The LoFi prototype was tested with 4 AM System employees, and the HiFi prototype with 4 end users using think-aloud protocol, SUS, and S-TIAS questionnaires.',
+                                'The LoFi prototype was tested with 4 AM System employees, and the HiFi prototype with 4 end users using think-aloud protocol, SUS, and S-TIAS questionnaires.',
                         },
                     ]}
                 />
@@ -133,61 +155,53 @@ export default function ThesisPage() {
                                 'Presentation view, a step-by-step instruction format',
                         },
                     ]}
-                    cols={1}
                 />
             </ProjectSection>
-            <ProjectSection title="Results">
-                <ProjectParagraph
-                    paragraphs={[
-                        "The HiFi prototype received a SUS score of 90 (an 'A' grade indicating excellent perceived usability) and a trust score of 5.50 out of 7 on the S-TIAS scale. All four participants completed tasks without difficulty and described natural-language search as intuitive and familiar.",
-                        'But the numbers only tell part of the story. The more interesting finding was how users interacted with the generated answers: not as a final authority, but as an entry point.',
-                    ]}
-                />
 
-                <div className="flex flex-col gap-4">
+            <ProjectSection
+                title="Results"
+                media={
                     <ProjectStatRow
                         stats={[
                             {
                                 value: '90',
-                                label: 'SUS Score — System Usability Scale',
-                                subtitle: 'Grade A • Excellent Usability',
+                                label: 'SUS score out of 100 (System Usability Scale)',
+                                subtitle: 'Grade A, excellent usability',
                             },
                             {
                                 value: '5.50',
-                                label: 'Trust Score — S-TIAS',
+                                label: 'Trust score out of 7 (S-TIAS)',
                                 subtitle:
-                                    'High level of perceived trust in the prototype.',
+                                    'High level of perceived trust in the prototype',
                             },
                         ]}
                     />
-                    <ProjectKeyInsight
-                        introduction="Users treated the generated answer as a starting point, not the conclusion."
-                        paragraphs={[
-                            "Every participant opened the source card at least once after receiving a response, often immediately, before finishing reading the answer itself. They weren't looking for the AI to be right. They were looking for a faster way to reach the document they could verify themselves.",
-                            'As one participant put it: "Without the source card, I would not have felt like I could trust the response."',
-                        ]}
-                    />
-                    <ProjectKeyInsight
-                        introduction="Trust was not built through the idea of an AI-driven system. It was built through transparency."
-                        paragraphs={[
-                            "What made users trust the system was the ability to verify information by accessing the source document and validating the metadata: creator, approver, version, and date. The conversational interaction itself was familiar and efficient, but it wasn't what created trust. Interface design, specifically the source card, document metadata, and one-click access to the original document, had an impact on perceived trust.",
-                        ]}
-                    />
-                </div>
-            </ProjectSection>
-
-            <PillButton
-                href="https://urn.kb.se/resolve?urn=urn:nbn:se:umu:diva-249334"
-                target="_blank"
+                }
+                below={
+                    <ProjectColumns>
+                        <ProjectKeyInsight
+                            introduction="Users treated the generated answer as a starting point, not the conclusion."
+                            paragraphs={[
+                                "Every participant opened the source card at least once after receiving a response, often immediately, before finishing reading the answer itself. They weren't looking for the AI to be right. They were looking for a faster way to reach the document they could verify themselves.",
+                                'As one participant put it: "Without the source card, I would not have felt like I could trust the response."',
+                            ]}
+                        />
+                        <ProjectKeyInsight
+                            introduction="Trust was not built through the idea of an AI-driven system. It was built through transparency."
+                            paragraphs={[
+                                "What made users trust the system was the ability to verify information by accessing the source document and validating the metadata: creator, approver, version, and date. The conversational interaction itself was familiar and efficient, but it wasn't what created trust. Interface design, specifically the source card, document metadata, and one-click access to the original document, had an impact on perceived trust.",
+                            ]}
+                        />
+                    </ProjectColumns>
+                }
             >
-                Read the full thesis
-                <ExternalLink
-                    size={16}
-                    className="md:w-5 md:h-5"
-                    aria-hidden="true"
+                <ProjectParagraph
+                    paragraphs={[
+                        'The HiFi prototype scored high on both usability and trust. All four participants completed tasks without difficulty and described natural-language search as intuitive and familiar.',
+                        'But the numbers only tell part of the story. The more interesting finding was how users interacted with the generated answers: not as a final authority, but as an entry point.',
+                    ]}
                 />
-                <span className="sr-only">(opens in new tab)</span>
-            </PillButton>
+            </ProjectSection>
         </article>
     );
 }

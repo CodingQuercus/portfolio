@@ -1,45 +1,25 @@
-'use client';
-
-import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { MEDIA_WIDTH } from './readingWidth';
-
 type ProjectCodeBlockProps = {
     code: string;
     description?: string;
 };
 
+// Shown in full from laptop width up, where it sits beside screenshots. On
+// smaller screens it scrolls inside its own box so a long sample doesn't
+// take over the page.
 export default function ProjectCodeBlock({
     code,
     description,
 }: ProjectCodeBlockProps) {
-    const [expanded, setExpanded] = useState(false);
-
     return (
-        <figure className={`flex flex-col gap-2 ${MEDIA_WIDTH}`}>
-            <div className="rounded-2xl bg-surface overflow-hidden">
-                <motion.div
-                    initial={false}
-                    animate={{ height: expanded ? 'auto' : '8rem' }}
-                    transition={{ duration: 0.4, ease: 'easeInOut' }}
-                >
-                    {/* Focusable so keyboard users can scroll long lines sideways. */}
-                    <pre
-                        tabIndex={0}
-                        aria-label={description ?? 'Code example'}
-                        className={`p-4 md:p-6 overflow-x-auto text-sm leading-relaxed transition-all duration-300 ${expanded ? '' : 'max-h-32 mask-[linear-gradient(to_bottom,black_40%,transparent_100%)]'}`}
-                    >
-                        <code>{code}</code>
-                    </pre>
-                </motion.div>
-
-                <button
-                    onClick={() => setExpanded(!expanded)}
-                    className="w-full py-3 text-sm text-foreground/60 hover:text-foreground/80 transition-colors border-t border-foreground/10"
-                >
-                    {expanded ? 'Show less' : 'Show full implementation'}
-                </button>
-            </div>
+        <figure className="flex flex-col gap-2 w-full min-w-0">
+            {/* Focusable so keyboard users can scroll the code. */}
+            <pre
+                tabIndex={0}
+                aria-label={description ?? 'Code example'}
+                className="rounded-2xl bg-surface p-4 md:p-6 lg:px-5 overflow-auto max-h-[28rem] lg:max-h-none text-sm lg:text-[13px] leading-relaxed"
+            >
+                <code>{code}</code>
+            </pre>
             {description && (
                 <figcaption className="type-caption">{description}</figcaption>
             )}

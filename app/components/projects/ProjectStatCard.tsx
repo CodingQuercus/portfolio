@@ -4,21 +4,17 @@ type StatCardProps = {
     subtitle?: string;
 };
 
+// A figure with what it measures, as plain text.
 export default function ProjectStatCard({
     value,
     label,
     subtitle,
 }: StatCardProps) {
     return (
-        <div className="flex flex-col flex-1 bg-surface rounded-2xl px-6 md:px-8 py-5 md:py-6">
-            <p
-                className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tighter"
-                aria-label={`Score: ${value}`}
-            >
-                {value}
-            </p>
+        <div className="flex flex-col gap-1">
+            <p className="type-display">{value}</p>
             <p className="type-body">{label}</p>
-            {subtitle && <p className="type-small">{subtitle}</p>}
+            {subtitle && <p className="type-caption">{subtitle}</p>}
         </div>
     );
 }
