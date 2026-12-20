@@ -28,9 +28,8 @@ export const metadata: Metadata = {
         'A bouldering log for iOS and Android built with Expo and React Native, for climbers who want to keep track of their projects, attempts and sends.',
 };
 
-// The v2 screenshots are raw simulator screens, taller than the v1 mockups
-// and without a device frame.
-const v2Phone = { aspectRatio: '9/19.5', framed: true };
+// The v2 screenshots are raw simulator screens without a device frame.
+const v2Phone = { framed: true };
 
 export default function BouldRPage() {
     return (

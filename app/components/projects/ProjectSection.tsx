@@ -36,7 +36,10 @@ export default function ProjectSection({
             className={`grid grid-cols-1 lg:grid-cols-2 items-start lg:items-center ${COLUMN_GAP}`}
         >
             {text}
-            <div className={mediaFirst ? 'lg:order-first' : undefined}>
+            {/* Phone strips are centred in this column, not left-aligned. */}
+            <div
+                className={`lg:[&>.phone-strip]:justify-center ${mediaFirst ? 'lg:order-first' : ''}`}
+            >
                 {media}
             </div>
         </div>

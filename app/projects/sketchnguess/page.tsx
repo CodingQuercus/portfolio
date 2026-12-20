@@ -38,6 +38,10 @@ export const metadata: Metadata = {
         'A GPS-based multiplayer drawing and guessing game for mobile, developed during a design sprint using React Native, Node.js and Socket.io for real-time communication.',
 };
 
+// The iOS screenshots are a little wider than the Android ones. This shape
+// sits between the two, so phones keep one size and each loses about 1%.
+const PHONE_RATIO = '9/18.65';
+
 // The game from start to finish, one step at a time.
 const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
     {
@@ -213,6 +217,7 @@ export default function SketchPage() {
                 title="What we built"
                 media={
                     <ProjectPhoneStrip
+                        aspectRatio={PHONE_RATIO}
                         phones={[
                             {
                                 src: iphoneStart,
@@ -231,7 +236,12 @@ export default function SketchPage() {
                     <ProjectSteps
                         steps={steps.map(({ phones, ...step }) => ({
                             ...step,
-                            media: <ProjectPhoneStrip phones={phones} />,
+                            media: (
+                                <ProjectPhoneStrip
+                                    aspectRatio={PHONE_RATIO}
+                                    phones={phones}
+                                />
+                            ),
                         }))}
                     />
                 }
