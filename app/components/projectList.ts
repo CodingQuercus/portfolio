@@ -25,7 +25,7 @@ export const projectList: ProjectSummary[] = [
         title: 'Maj',
         backgroundColor: '#0F766E',
         description:
-            'A full-stack job application tracker built to solve a real problem during my own job search.',
+            'My application journal, a full-stack job application tracker built to solve a real problem during my own job search.',
         href: '/projects/maj',
         tags: ['Next.js', 'Supabase', 'Tailwind CSS', 'Recharts'],
         shortTags: ['Next.js', 'Supabase', 'Tailwind CSS', 'Recharts'],
@@ -111,7 +111,7 @@ export const projectList: ProjectSummary[] = [
         description:
             'A web-based mobile game developed in collaboration with a company using the Design-Build-Test method, combining gamification with brand marketing and resulting in 2,500 play sessions over two days.',
         href: '/projects/fikaspelet',
-        tags: ['React', 'ASP .NET Core', 'Phaser'],
-        shortTags: ['React', 'ASP .NET Core', 'Phaser'],
+        tags: ['React', 'ASP.NET Core', 'Phaser'],
+        shortTags: ['React', 'ASP.NET Core', 'Phaser'],
     },
 ];
