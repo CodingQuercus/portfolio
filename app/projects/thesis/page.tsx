@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { PAGE_TOP } from '@/app/components/layoutTokens';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
@@ -31,7 +32,9 @@ export const metadata: Metadata = {
 
 export default function ThesisPage() {
     return (
-        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
+        <article
+            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
+        >
             <ProjectHeader
                 title="Designing Trustworthy CUIs for Reliable Information Retrieval"
                 backgroundColor="#0B6FC2"
@@ -152,47 +155,52 @@ export default function ThesisPage() {
                                 'Presentation view, a step-by-step instruction format',
                         },
                     ]}
-                    cols={1}
                 />
             </ProjectSection>
-            <ProjectSection title="Results">
+
+            <ProjectSection
+                title="Results"
+                media={
+                    <ProjectStatRow
+                        stats={[
+                            {
+                                value: '90',
+                                label: 'SUS score (System Usability Scale)',
+                                subtitle: 'Grade A, excellent usability',
+                            },
+                            {
+                                value: '5.50',
+                                label: 'Trust score (S-TIAS)',
+                                subtitle:
+                                    'High level of perceived trust in the prototype',
+                            },
+                        ]}
+                    />
+                }
+                below={
+                    <ProjectColumns>
+                        <ProjectKeyInsight
+                            introduction="Users treated the generated answer as a starting point, not the conclusion."
+                            paragraphs={[
+                                "Every participant opened the source card at least once after receiving a response, often immediately, before finishing reading the answer itself. They weren't looking for the AI to be right. They were looking for a faster way to reach the document they could verify themselves.",
+                                'As one participant put it: "Without the source card, I would not have felt like I could trust the response."',
+                            ]}
+                        />
+                        <ProjectKeyInsight
+                            introduction="Trust was not built through the idea of an AI-driven system. It was built through transparency."
+                            paragraphs={[
+                                "What made users trust the system was the ability to verify information by accessing the source document and validating the metadata: creator, approver, version, and date. The conversational interaction itself was familiar and efficient, but it wasn't what created trust. Interface design, specifically the source card, document metadata, and one-click access to the original document, had an impact on perceived trust.",
+                            ]}
+                        />
+                    </ProjectColumns>
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
                         "The HiFi prototype received a SUS score of 90 (an 'A' grade indicating excellent perceived usability) and a trust score of 5.50 out of 7 on the S-TIAS scale. All four participants completed tasks without difficulty and described natural-language search as intuitive and familiar.",
                         'But the numbers only tell part of the story. The more interesting finding was how users interacted with the generated answers: not as a final authority, but as an entry point.',
                     ]}
                 />
-
-                <ProjectStatRow
-                    stats={[
-                        {
-                            value: '90',
-                            label: 'SUS score (System Usability Scale)',
-                            subtitle: 'Grade A, excellent usability',
-                        },
-                        {
-                            value: '5.50',
-                            label: 'Trust score (S-TIAS)',
-                            subtitle:
-                                'High level of perceived trust in the prototype.',
-                        },
-                    ]}
-                />
-                <ProjectColumns>
-                    <ProjectKeyInsight
-                        introduction="Users treated the generated answer as a starting point, not the conclusion."
-                        paragraphs={[
-                            "Every participant opened the source card at least once after receiving a response, often immediately, before finishing reading the answer itself. They weren't looking for the AI to be right. They were looking for a faster way to reach the document they could verify themselves.",
-                            'As one participant put it: "Without the source card, I would not have felt like I could trust the response."',
-                        ]}
-                    />
-                    <ProjectKeyInsight
-                        introduction="Trust was not built through the idea of an AI-driven system. It was built through transparency."
-                        paragraphs={[
-                            "What made users trust the system was the ability to verify information by accessing the source document and validating the metadata: creator, approver, version, and date. The conversational interaction itself was familiar and efficient, but it wasn't what created trust. Interface design, specifically the source card, document metadata, and one-click access to the original document, had an impact on perceived trust.",
-                        ]}
-                    />
-                </ProjectColumns>
             </ProjectSection>
         </article>
     );

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
+import { PAGE_TOP } from '@/app/components/layoutTokens';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
 import ProjectImage from '@/app/components/projects/ProjectImage';
-import ProjectMockupGrid from '@/app/components/projects/ProjectMockupGrid';
+import ProjectPhoneStrip from '@/app/components/projects/ProjectPhoneStrip';
 import ProjectCodeBlock from '@/app/components/projects/ProjectCodeBlock';
 
 import moscowImage from '@/public/aware/aware_moscow.png';
@@ -43,10 +44,12 @@ for (let j = i + 1; j < pins.length; j++) {
 
 export default function AwarePage() {
     return (
-        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
+        <article
+            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
+        >
             <ProjectHeader
                 title="aWAre"
-                backgroundColor="#137F5C"
+                backgroundColor="#106681"
                 description="A safety app developed in collaboration with marketing students at Edith Cowan University in Perth, providing users with hazard alerts and local community posts across Western Australia."
                 tags={[
                     'International Collaboration',
@@ -66,7 +69,7 @@ export default function AwarePage() {
                 <ProjectParagraph
                     paragraphs={[
                         'Our ECU partners came to us with a wicked problem: how might we effectively educate people about the dangers of wildlife and natural hazards in Western Australia?',
-                        'Western Australia has apps for bushfires, apps for shark alerts, apps for weather. But there is no single app that brings it all together. And as an international tourist, you might not even know which dangers to look out for in the first place.',
+                        'Western Australia has apps for bushfires, apps for shark alerts, apps for weather. But there is no single app that brings it all together. And an international tourist might not even know which dangers to look out for in the first place.',
                     ]}
                 />
             </ProjectSection>
@@ -91,14 +94,12 @@ export default function AwarePage() {
             <ProjectSection title="Design">
                 <ProjectParagraph
                     paragraphs={[
-                        'The goal of the design was to keep it simple. The last thing you want when travelling in an unfamiliar country is an app that overwhelms you.',
+                        'The goal of the design was to keep it simple. The last thing the user wants when travelling in an unfamiliar country is an app that overwhelms them.',
                         'We worked in Figma through several iterations, presenting to the ECU students along the way and refining based on their feedback. The screenshots below are from the final Figma prototype.',
                     ]}
                 />
-                <ProjectMockupGrid
-                    cols={5}
-                    aspectRatio="9/19"
-                    mockups={[
+                <ProjectPhoneStrip
+                    phones={[
                         {
                             src: mockup1,
                             alt: 'Onboarding screen showing the aWAre splash and login flow.',
@@ -132,10 +133,8 @@ export default function AwarePage() {
                     />
                 }
                 below={
-                    <ProjectMockupGrid
-                        cols={4}
-                        aspectRatio="9/19"
-                        mockups={[
+                    <ProjectPhoneStrip
+                        phones={[
                             {
                                 src: clusterBefore,
                                 alt: 'Overlapping pins before clustering.',

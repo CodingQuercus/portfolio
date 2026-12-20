@@ -1,184 +1,250 @@
 import type { Metadata } from 'next';
+import { PAGE_TOP } from '@/app/components/layoutTokens';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
-import ProjectMockupGrid from '@/app/components/projects/ProjectMockupGrid';
+import ProjectPhoneStrip from '@/app/components/projects/ProjectPhoneStrip';
 import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
-import ProjectColumns from '@/app/components/projects/ProjectColumns';
 
-import homeEmptyImage from '@/public/bouldr/bouldr_home_empty.png';
-import homeImage from '@/public/bouldr/bouldr_home.png';
-import routesEmptyImage from '@/public/bouldr/bouldr_routes_empty.png';
-import routesImage from '@/public/bouldr/bouldr_routes.png';
-import newRouteImage from '@/public/bouldr/bouldr_newroute.png';
-import newRouteFilledImage from '@/public/bouldr/bouldr_new_route.png';
-import routeDetailImage from '@/public/bouldr/bouldr_routedetail.png';
-import cameraImage from '@/public/bouldr/bouldr_camera.png';
+// v2 screenshots: 1–6 from the app's README (taken 2026-12-07), 7–9 of
+// sends taken in the simulator with the example routes (2026-12-11).
+import projectsImage from '@/public/bouldr/v2/1-projects.png';
+import logImage from '@/public/bouldr/v2/2-log.png';
+import routeImage from '@/public/bouldr/v2/3-route.png';
+import formImage from '@/public/bouldr/v2/4-form.png';
+import settingsImage from '@/public/bouldr/v2/5-settings.png';
+import darkImage from '@/public/bouldr/v2/6-dark.png';
+import sendMomentImage from '@/public/bouldr/v2/7-send-moment.png';
+import sentRouteImage from '@/public/bouldr/v2/8-sent-route.png';
+import logSendsImage from '@/public/bouldr/v2/9-log-sends.png';
+// v1, the Kotlin version from the course.
+import v1HomeImage from '@/public/bouldr/bouldr_home.png';
+import v1RouteDetailImage from '@/public/bouldr/bouldr_routedetail.png';
 
 export const metadata: Metadata = {
     title: 'BouldR',
     description:
-        'A native Android app for climbers to log routes, track progress, and review sessions. Built with Kotlin, Jetpack Compose, Room, and CameraX following MVVM architecture.',
+        'A bouldering log for iOS and Android built with Expo and React Native, for climbers who want to keep track of their projects, attempts and sends.',
 };
+
+// The v2 screenshots are raw simulator screens, taller than the v1 mockups
+// and without a device frame.
+const v2Phone = { aspectRatio: '9/19.5', framed: true };
 
 export default function BouldRPage() {
     return (
-        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
+        <article
+            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
+        >
             <ProjectHeader
                 title="BouldR"
-                backgroundColor="#B45309"
-                description="A native Android app for climbers who want to log routes, track progress and review their sessions. Built during a mobile development course at Umeå University."
-                tags={['Kotlin', 'Jetpack Compose', 'Room', 'CameraX', 'MVVM']}
+                backgroundColor="#258047"
+                description="A bouldering log for iOS and Android, for climbers who want to keep track of their projects, attempts and sends. A rewrite of the Android app I built during a mobile development course at Umeå University."
+                tags={[
+                    'React Native',
+                    'Expo',
+                    'TypeScript',
+                    'SQLite',
+                    'Reanimated',
+                ]}
                 role="Developer & Designer"
-                year="2025"
+                year="2026"
                 links={[
                     {
                         label: 'Code on GitHub',
-                        href: 'https://github.com/codingquercus/bouldr',
+                        href: 'https://github.com/codingquercus/bouldr-rn',
                     },
                 ]}
             />
 
-            <ProjectSection title="Problem">
-                <ProjectParagraph
-                    paragraphs={[
-                        "The brief was to build a native Android app with a local database and camera integration. I wanted something I'd actually use, so I built a route tracker for climbers. Whether you're a beginner documenting your first sends or an experienced climber keeping a project list, BouldR gives you a simple way to log what you've done and what you're still working on.",
-                    ]}
-                />
-            </ProjectSection>
-
-            <ProjectSection title="The application">
-                <ProjectParagraph
-                    paragraphs={[
-                        "BouldR is built entirely in Kotlin with Jetpack Compose. The app centers on a single data model, a route, which carries a photo, a name, a difficulty grade, personal notes, a creation date, and a flag for whether it's been completed.",
-                        'Routes are stored locally using Room, with a DAO layer handling all database operations. The architecture follows MVVM. A single ViewModel manages all route state and exposes derived values for completed count, planned count, hardest grade, and recent activity. These update reactively across the UI.',
-                    ]}
-                />
-                <ProjectMockupGrid
-                    mockups={[
-                        {
-                            src: homeEmptyImage,
-                            alt: 'Empty home screen showing zero completed boulders, zero planned, and a dash for hardest grade, with a prompt to add the first route.',
-                            caption: 'Home with no routes yet',
-                        },
-                        {
-                            src: homeImage,
-                            alt: 'Home screen showing one completed boulder, one planned route with hardest grade 3c, and a recent activity list with The Slab as planned and Warmup as completed.',
-                            caption: 'Home with routes',
-                        },
-                        {
-                            src: routesImage,
-                            alt: 'Routes screen divided into Planerade and Avklarade sections, showing The Slab as planned and Warmup as completed, each with a thumbnail, grade, date and status badge.',
-                            caption: 'Routes',
-                        },
-                        {
-                            src: routeDetailImage,
-                            alt: 'Route detail screen for The Slab showing a photo of yellow holds, name, grade 5c, notes, a mark as completed checkbox, a save changes button and a delete route option.',
-                            caption: 'Route detail',
-                        },
-                    ]}
-                    cols={5}
-                    aspectRatio="9/19"
-                />
-            </ProjectSection>
-
-            <ProjectSection title="Adding a route">
-                <ProjectParagraph
-                    paragraphs={[
-                        'Adding a new route starts from the dedicated add screen in the navigation bar. The user either takes a photo in-app using the CameraX-powered camera view, or uploads one from their gallery. Both paths prompt for the relevant permission the first time.',
-                        'Once a photo is selected it appears in the form alongside fields for name, grade, and notes. The user can also mark the route as completed before saving, which is useful for logging routes after the fact.',
-                    ]}
-                />
-                <ProjectMockupGrid
-                    mockups={[
-                        {
-                            src: newRouteImage,
-                            alt: 'New route form with an empty photo placeholder, Ta foto and Ladda upp buttons, and empty fields for route name, grade, notes and a mark as completed checkbox.',
-                            caption: 'Adding a route',
-                        },
-                        {
-                            src: cameraImage,
-                            alt: 'Full-screen camera view of a bouldering wall with yellow holds, with a cancel button top left and a take photo button at the bottom.',
-                            caption: 'Camera',
-                        },
-                        {
-                            src: newRouteFilledImage,
-                            alt: 'New route form filled in with a photo of yellow holds, route name The Slab, grade 5c, and notes reading Ser ut att vara en klurig start.',
-                            caption: 'A route filled in',
-                        },
-                    ]}
-                    cols={5}
-                    aspectRatio="9/19"
-                />
-            </ProjectSection>
-
-            <ProjectSection title="Planned and completed routes">
-                <ProjectParagraph
-                    paragraphs={[
-                        'Routes live in one of two states: planned or completed. The routes screen shows both in separate sections, each entry showing a thumbnail, grade, date and a status badge. Tapping a route opens the detail screen where the user can edit any field, mark it as completed, or delete it. Marking it as completed moves it to the completed section and updates the home screen counters right away.',
-                        'Completed routes can be moved back to planned from the same screen, in case something was marked by mistake.',
-                    ]}
-                />
-                <ProjectMockupGrid
-                    mockups={[
-                        {
-                            src: routesEmptyImage,
-                            alt: 'Routes screen in empty state showing no planned and no completed routes.',
-                            caption: 'Routes with none saved yet',
-                        },
-                        {
-                            src: routesImage,
-                            alt: 'Routes screen with one planned route and one completed route, each showing a thumbnail, grade, date and status badge.',
-                            caption: 'Routes with entries',
-                        },
-                        {
-                            src: routeDetailImage,
-                            alt: 'Route detail screen for The Slab showing a photo of yellow holds, name, grade 5c, notes, a mark as completed checkbox, a save changes button and a delete route option.',
-                            caption: 'Route detail',
-                        },
-                    ]}
-                    cols={5}
-                    aspectRatio="9/19"
-                />
-            </ProjectSection>
-
-            <ProjectSection title="Technical decisions">
-                <ProjectColumns>
-                    <ProjectKeyInsight
-                        introduction="All data stays on the device."
-                        paragraphs={[
-                            "There's no backend and no user accounts. Everything is stored locally using Room. This kept the scope realistic for a course project and made sense for the use case. A personal training log doesn't need to live anywhere other than your own phone. The settings screen exposes a single destructive option: clear all data.",
+            <ProjectSection
+                title="Problem"
+                media={
+                    <ProjectPhoneStrip
+                        {...v2Phone}
+                        phones={[
+                            {
+                                src: projectsImage,
+                                alt: 'Projects screen with three projects graded 5C, 6B and 7A, a summary card showing 3 projects and the hardest at 7A, and a lime New route button.',
+                                caption: 'Projects',
+                            },
                         ]}
                     />
-                    <ProjectKeyInsight
-                        introduction="CameraX over the standard camera intent."
-                        paragraphs={[
-                            'Using CameraX instead of delegating to the system camera allowed for a fully custom camera UI embedded within the app. Photos taken in-app and images uploaded from the gallery are both copied to internal storage with timestamp-based filenames. This keeps the URI stable even if the source file is later moved or deleted.',
-                        ]}
-                    />
-                    <ProjectKeyInsight
-                        introduction="ViewModelFactory for correct lifecycle handling."
-                        paragraphs={[
-                            'A PlannedRouteViewModelFactory is used to construct the ViewModel with the DAO injected, rather than instantiating it directly. This ensures the ViewModel survives configuration changes like screen rotation and that the DAO dependency is wired up correctly.',
-                        ]}
-                    />
-                </ProjectColumns>
-            </ProjectSection>
-
-            <ProjectSection title="Revisiting the UI">
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
-                        "The original UI wasn't really designed. It was quickly put together to get the flow working, which was the point of the assignment.",
-                        'About a year later, revisiting the project for my portfolio gave me a reason to go back and build the interface properly. I rebuilt it from scratch: a home screen with stat cards for completed routes, planned count, and hardest grade, a cleaned-up navigation bar, and consistent components across all screens. The core logic stayed intact.',
+                        "The first version of BouldR was a native Android app I built for a mobile development course at Umeå University. The brief was to build an app with a local database and camera integration, and I wanted to make something I'd actually use, so I built a route tracker for climbers.",
+                        'It worked, but the UI was put together to get the flow working, and it only ran on Android. For v2 I wanted to rebuild it for both iOS and Android, and this time start with the design.',
+                        'I also wanted logging a route at the gym to be quick, so a grade is all a route needs. Name, notes and a photo are optional.',
                     ]}
                 />
             </ProjectSection>
 
-            <ProjectSection title="What I'd add next">
+            <ProjectSection
+                title="Design"
+                mediaFirst
+                media={
+                    <ProjectPhoneStrip
+                        {...v2Phone}
+                        phones={[
+                            {
+                                src: formImage,
+                                alt: 'Edit route form with a large 5C hold, a row of six grade holds from 3 to 8, letter buttons A, B, C and plus, and optional name, notes and photo fields.',
+                                caption: 'Edit route',
+                            },
+                            {
+                                src: darkImage,
+                                alt: 'Projects screen in dark mode, with grey cards, the same coloured grade holds and the lime New route button.',
+                                caption: 'Projects in dark mode',
+                            },
+                        ]}
+                    />
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
-                        "The most useful addition would be filtering. Being able to sort routes by grade, date, or status would make the list easier to navigate as it grows. I'd also like to add the ability to draw or annotate directly on a route photo, which would make planning beta more practical. Landscape support was started on the navigation bar as a proof of concept but wasn't prioritized since the app is designed primarily for portrait use.",
+                        'The visual language comes from the BouldR logo: faceted climbing holds in two tones, a black stick figure and a chalk-grey background.',
+                    ]}
+                />
+                <ProjectKeyInsight
+                    introduction="Grades are drawn as holds."
+                    paragraphs={[
+                        'Each grade from 3 to 8 has its own hold colour and shape, the same way gyms mark grades with coloured tape. The user can switch between Font (6B) and the V-scale (V4). Routes are always stored in Font, so switching only changes how grades are shown.',
+                    ]}
+                />
+            </ProjectSection>
+
+            <ProjectSection
+                title="Projects and sends"
+                media={
+                    <ProjectPhoneStrip
+                        {...v2Phone}
+                        phones={[
+                            {
+                                src: routeImage,
+                                alt: 'Route screen for The Roof, graded 7A, with 35 attempts over 5 sessions shown as bars and a Mark as sent button.',
+                                caption: 'Project',
+                            },
+                            {
+                                src: sendMomentImage,
+                                alt: 'Send moment for Big volume: a 6B hold with chalk flying off it, the word Sent! and the line On attempt 16, after 17 days.',
+                                caption: 'Send moment',
+                            },
+                            {
+                                src: sentRouteImage,
+                                alt: 'The Roof after it was sent: a Sent Dec 11 label, 36 attempts over 6 sessions and the line Sent on attempt 36, after 35 days.',
+                                caption: 'Sent route',
+                            },
+                        ]}
+                    />
+                }
+            >
+                <ProjectParagraph
+                    paragraphs={[
+                        'A route the user is working on is a project. Each project counts attempts, grouped into one session per day and shown as bars in the same style as the holds. Sending counts as an attempt, so a route sent on the first try is logged as a flash.',
+                        'When a route is marked as sent, the hold pops up with chalk flying off it, together with a line saying how many attempts and days it took. The line stays on the route afterwards.',
+                    ]}
+                />
+            </ProjectSection>
+
+            <ProjectSection
+                title="The log"
+                mediaFirst
+                media={
+                    <ProjectPhoneStrip
+                        {...v2Phone}
+                        phones={[
+                            {
+                                src: logImage,
+                                alt: 'Log screen showing 7 sends since October, the hardest at 6B+, a grade pyramid of small holds and a sends per month bar chart.',
+                                caption: 'Log',
+                            },
+                            {
+                                src: logSendsImage,
+                                alt: 'Log list of sends grouped by month, each with its grade hold, name, note, date sent and number of attempts.',
+                                caption: 'Sends by month',
+                            },
+                        ]}
+                    />
+                }
+            >
+                <ProjectParagraph
+                    paragraphs={[
+                        "Every send is added to the log as a small hold in its grade's row, which builds up a grade pyramid over time. The log can be filtered by month or year and stepped back in time, and a bar chart below shows sends per month.",
+                        "I left out comparisons like “fewer sends than last month” on purpose. A quiet month shouldn't feel like a failure.",
+                    ]}
+                />
+            </ProjectSection>
+
+            <ProjectSection
+                title="Technical decisions"
+                media={
+                    <ProjectPhoneStrip
+                        {...v2Phone}
+                        phones={[
+                            {
+                                src: settingsImage,
+                                alt: 'Settings screen with language, appearance and grade scale choices, and a Your data section showing projects, sends, photos and the date of the last backup.',
+                                caption: 'Settings',
+                            },
+                        ]}
+                    />
+                }
+            >
+                <ProjectKeyInsight
+                    introduction="All data stays on the device."
+                    paragraphs={[
+                        "Like in v1, there's no backend and no user accounts. Routes are stored in SQLite, with migrations so existing data carries over when the schema changes.",
+                        "Since nothing is synced, the user can export everything, photos included, to a single file from Settings. Importing shows what's in the backup and asks before replacing anything.",
+                    ]}
+                />
+                <ProjectKeyInsight
+                    introduction="Photos are stored as files, not in the database."
+                    paragraphs={[
+                        "Photos are copied into the app's documents folder and only the file name is saved, so the reference stays valid even if the original is moved or deleted.",
+                    ]}
+                />
+                <ProjectKeyInsight
+                    introduction="Every string lives in one typed file."
+                    paragraphs={[
+                        'The app is in English and Swedish. All text is kept in one typed file, so a missing translation fails the type check instead of showing up in the app.',
+                    ]}
+                />
+            </ProjectSection>
+
+            <ProjectSection title="Accessibility">
+                <ProjectParagraph
+                    paragraphs={[
+                        'Summaries, the grade pyramid and the charts are read by VoiceOver as whole sentences, and the layout holds up at the largest text sizes. With Reduce Motion turned on, the send animation is toned down.',
+                    ]}
+                />
+            </ProjectSection>
+
+            <ProjectSection
+                title="Version 1"
+                mediaFirst
+                media={
+                    <ProjectPhoneStrip
+                        phones={[
+                            {
+                                src: v1HomeImage,
+                                alt: 'BouldR v1 home screen with counts for completed and planned routes, the hardest grade and a recent activity list.',
+                                caption: 'Home in v1',
+                            },
+                            {
+                                src: v1RouteDetailImage,
+                                alt: 'BouldR v1 route detail screen with a photo of yellow holds, name, grade 5c, notes and a mark as completed checkbox.',
+                                caption: 'Route detail in v1',
+                            },
+                        ]}
+                    />
+                }
+            >
+                <ProjectParagraph
+                    paragraphs={[
+                        'The first version was built in Kotlin with Jetpack Compose, Room and CameraX, following MVVM. Routes were either planned or completed. v2 keeps the same idea, a personal log that stays on the phone, but adds attempts, the log and a design system built from the logo.',
                     ]}
                 />
             </ProjectSection>

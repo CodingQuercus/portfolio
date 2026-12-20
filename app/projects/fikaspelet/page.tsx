@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
+import { PAGE_TOP } from '@/app/components/layoutTokens';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
 import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
-import ProjectMockupGrid from '@/app/components/projects/ProjectMockupGrid';
+import ProjectPhoneStrip from '@/app/components/projects/ProjectPhoneStrip';
 import ProjectStatRow from '@/app/components/projects/ProjectStatRow';
 import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
 
@@ -20,7 +21,9 @@ export const metadata: Metadata = {
 
 export default function FikaSpeletPage() {
     return (
-        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
+        <article
+            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
+        >
             <ProjectHeader
                 title="FikaSpelet"
                 backgroundColor="#0050A1"
@@ -53,8 +56,8 @@ export default function FikaSpeletPage() {
                         'The screenshots below are from the Figma prototype, the live version shipped as an MVP with the same core flow but a simpler visual design.',
                     ]}
                 />
-                <ProjectMockupGrid
-                    mockups={[
+                <ProjectPhoneStrip
+                    phones={[
                         {
                             src: mockup1,
                             alt: 'Start screen showing the FikaSpelet logo, a skiing Lussebulle, email input and a Starta button.',
@@ -76,8 +79,6 @@ export default function FikaSpeletPage() {
                             caption: 'Golden Lussebulle (discount code)',
                         },
                     ]}
-                    cols={5}
-                    aspectRatio="9/19"
                 />
             </ProjectSection>
 

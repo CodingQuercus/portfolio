@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PAGE_TOP } from '@/app/components/layoutTokens';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
@@ -28,12 +29,14 @@ import mobileDetailImage from '@/public/maj/v2/mobile-06-detail-events.png';
 export const metadata: Metadata = {
     title: 'Maj',
     description:
-        'A full-stack job application tracker built with Next.js, TypeScript and Supabase, with saved jobs and deadlines, a calendar for interviews and an overview of your activity.',
+        "A full-stack job application tracker built with Next.js, TypeScript and Supabase, with saved jobs and deadlines, a calendar for interviews and an overview of the user's activity.",
 };
 
 export default function MajPage() {
     return (
-        <article className="flex flex-col gap-8 md:gap-10 min-h-screen pt-24 md:pt-28 pb-12 md:pb-16">
+        <article
+            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
+        >
             <ProjectHeader
                 title="Maj"
                 backgroundColor="#0F766E"
@@ -90,7 +93,6 @@ export default function MajPage() {
                                 caption: 'Database schema',
                             },
                         ]}
-                        cols={2}
                         framed
                     />
                 }
@@ -106,9 +108,9 @@ export default function MajPage() {
             <ProjectSection title="Application list">
                 <ProjectParagraph
                     paragraphs={[
-                        'The list is where I spent most of my time, so the header with search, filters and the New application button stays in place while you scroll. I chose that over pagination, since splitting the list into pages makes it harder to scan.',
-                        "You can filter by one or more statuses and by date applied, and export the result as CSV. The status filter also lets you hide statuses you don't want to see. For a lot of people, a growing list of rejections might create anxiety. Keeping them out of view is a small thing that might make the process feel more manageable.",
-                        'On larger screens the list is a table where the role column stays pinned when you scroll sideways. On phones each application is shown as a card instead.',
+                        'The list is where I spent most of my time, so the header with search, filters and the New application button stays in place while scrolling. I chose that over pagination, since splitting the list into pages makes it harder to scan.',
+                        "The user can filter by one or more statuses and by date applied, and export the result as CSV. The status filter also lets the user hide statuses they don't want to see. For a lot of people, a growing list of rejections might create anxiety. Keeping them out of view is a small thing that might make the process feel more manageable.",
+                        'On larger screens the list is a table where the role column stays pinned when scrolling sideways. On phones each application is shown as a card instead.',
                     ]}
                 />
                 <ProjectImageRow>
@@ -128,8 +130,8 @@ export default function MajPage() {
             <ProjectSection title="Saving jobs before applying">
                 <ProjectParagraph
                     paragraphs={[
-                        'I often found a job a few days before I actually applied, and I wanted somewhere to put it in the meantime. So when you add a new entry, you can save it for later instead of logging it as applied.',
-                        'A saved job has no date applied yet, but it has a deadline, the last day to apply. The list, calendar and overview all remind you as the deadline gets closer. Once you have applied, one click moves it to applied and sets the date to today.',
+                        'I often found a job a few days before I actually applied, and I wanted somewhere to put it in the meantime. So when the user adds a new entry, it can be saved for later instead of logged as applied.',
+                        'A saved job has no date applied yet, but it has a deadline, the last day to apply. The list, calendar and overview all remind the user as the deadline gets closer. Once the user has applied, one click moves it to applied and sets the date to today.',
                     ]}
                 />
                 <ProjectImageRow>
@@ -140,8 +142,8 @@ export default function MajPage() {
                     />
                     <ProjectImage
                         src={deadlinePassedImage}
-                        alt="A saved job past its deadline, asking whether you applied."
-                        caption="After the deadline, the app asks whether you applied"
+                        alt="A saved job past its deadline, asking whether the user applied."
+                        caption="After the deadline, the app asks whether the user applied"
                     />
                 </ProjectImageRow>
             </ProjectSection>
@@ -177,7 +179,7 @@ export default function MajPage() {
             <ProjectSection title="Calendar">
                 <ProjectParagraph
                     paragraphs={[
-                        "The calendar collects interviews, tests and other events in one place, together with the deadlines for saved jobs. Next to the month there is a list of what's coming up in the next seven days, and picking a day shows only that day, where you can also add a new event.",
+                        "The calendar collects interviews, tests and other events in one place, together with the deadlines for saved jobs. Next to the month there is a list of what's coming up in the next seven days, and picking a day shows only that day, where a new event can also be added.",
                         'Each type of event uses the same colour as its matching status, so an interview looks the same everywhere in the app. Deadlines are marked with a flag instead of a dot, so they stand out by shape and not only by colour, and a legend explains what the marks mean.',
                     ]}
                 />
@@ -208,14 +210,14 @@ export default function MajPage() {
                     <ProjectKeyInsight
                         introduction="Why I removed the in-process rate"
                         paragraphs={[
-                            'The first version showed the in-process rate, the share of applications that had moved past applied. But replies are mostly out of your control, a low percentage can feel like a grade, and the rate even drops the more you apply. So I replaced it with numbers that count what you actually do yourself.',
+                            "The first version showed the in-process rate, the share of applications that had moved past applied. But replies are mostly out of the user's control, a low percentage can feel like a grade, and the rate even drops the more the user applies. So I replaced it with numbers that count what the user actually does.",
                         ]}
                     />
                 }
             >
                 <ProjectParagraph
                     paragraphs={[
-                        'The overview gives a quick picture without having to scan the list. It shows how many applications you have sent this week and this month, how many are in process, how they are spread across statuses, what is coming up, and your activity over time.',
+                        'The overview gives a quick picture without having to scan the list. It shows how many applications the user has sent this week and this month, how many are in process, how they are spread across statuses, what is coming up, and their activity over time.',
                         'In the first version the numbers were display only. Now clicking a status opens the list filtered on that status, and clicking a bar in the chart zooms into that period and shows its applications.',
                     ]}
                 />
