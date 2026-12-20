@@ -198,19 +198,12 @@ export default function MajPage() {
                         caption="The overview with counts, statuses, upcoming events and activity"
                     />
                 }
-                below={
-                    <ProjectKeyInsight
-                        introduction="I removed the in-process rate."
-                        paragraphs={[
-                            "The first version showed the in-process rate, the share of applications that had moved past applied. But replies are mostly out of the user's control, a low percentage can feel like a grade, and the rate even drops the more the user applies. So I replaced it with numbers that count what the user actually does.",
-                        ]}
-                    />
-                }
             >
                 <ProjectParagraph
                     paragraphs={[
                         'The overview gives a quick picture without having to scan the list. It shows how many applications the user has sent this week and this month, how many are in process, how they are spread across statuses, what is coming up, and their activity over time.',
                         'In the first version the numbers were display only. Now clicking a status opens the list filtered on that status, and clicking a bar in the chart zooms into that period and shows its applications.',
+                        "The first version also showed the in-process rate, the share of applications that had moved past applied. But replies are mostly out of the user's control, a low percentage can feel like a grade, and the rate even drops the more the user applies. So I replaced it with numbers that count what the user actually does.",
                     ]}
                 />
             </ProjectSection>
