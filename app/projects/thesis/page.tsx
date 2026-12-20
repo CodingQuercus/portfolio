@@ -37,6 +37,7 @@ export default function ThesisPage() {
         >
             <ProjectHeader
                 title="Designing Trustworthy CUIs for Reliable Information Retrieval"
+                longTitle
                 backgroundColor="#0B6FC2"
                 description="A design thinking study exploring how conversational interfaces can be designed to support reliable, AI-driven information retrieval in quality management systems, with a focus on transparency and user trust."
                 tags={[
@@ -109,7 +110,7 @@ export default function ThesisPage() {
                             Icon: Users,
                             title: 'Two rounds of moderated usability testing',
                             information:
-                                'Two rounds of moderated usability testing were conducted. The LoFi prototype was tested with 4 AM System employees, and the HiFi prototype with 4 end users using think-aloud protocol, SUS, and S-TIAS questionnaires.',
+                                'The LoFi prototype was tested with 4 AM System employees, and the HiFi prototype with 4 end users using think-aloud protocol, SUS, and S-TIAS questionnaires.',
                         },
                     ]}
                 />
@@ -165,12 +166,12 @@ export default function ThesisPage() {
                         stats={[
                             {
                                 value: '90',
-                                label: 'SUS score (System Usability Scale)',
+                                label: 'SUS score out of 100 (System Usability Scale)',
                                 subtitle: 'Grade A, excellent usability',
                             },
                             {
                                 value: '5.50',
-                                label: 'Trust score (S-TIAS)',
+                                label: 'Trust score out of 7 (S-TIAS)',
                                 subtitle:
                                     'High level of perceived trust in the prototype',
                             },
@@ -197,7 +198,7 @@ export default function ThesisPage() {
             >
                 <ProjectParagraph
                     paragraphs={[
-                        "The HiFi prototype received a SUS score of 90 (an 'A' grade indicating excellent perceived usability) and a trust score of 5.50 out of 7 on the S-TIAS scale. All four participants completed tasks without difficulty and described natural-language search as intuitive and familiar.",
+                        'The HiFi prototype scored high on both usability and trust. All four participants completed tasks without difficulty and described natural-language search as intuitive and familiar.',
                         'But the numbers only tell part of the story. The more interesting finding was how users interacted with the generated answers: not as a final authority, but as an entry point.',
                     ]}
                 />
