@@ -1,4 +1,4 @@
-import { READING_WIDTH } from './readingWidth';
+import { READING_WIDTH } from '../layoutTokens';
 type ProjectKeyInsightProps = {
     introduction: string;
     paragraphs: string[];
@@ -12,10 +12,10 @@ export default function ProjectKeyInsight({
 }: ProjectKeyInsightProps) {
     return (
         <div className={`flex flex-col gap-2 ${READING_WIDTH}`}>
-            <h3 className="type-case-subtitle">{introduction}</h3>
+            <h3 className="type-subheading">{introduction}</h3>
             <div className="flex flex-col gap-3">
                 {paragraphs.map((paragraph, i) => (
-                    <p key={i} className="type-reading">
+                    <p key={i} className="type-body">
                         {paragraph}
                     </p>
                 ))}

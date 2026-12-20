@@ -1,6 +1,6 @@
 import Image, { StaticImageData } from 'next/image';
 
-import { COLUMN_GAP } from './readingWidth';
+import { COLUMN_GAP } from '../layoutTokens';
 
 type Mockup = {
     src: StaticImageData;

@@ -1,4 +1,4 @@
-import { COLUMN_GAP } from './readingWidth';
+import { COLUMN_GAP } from '../layoutTokens';
 
 type ProjectImageRowProps = {
     children: React.ReactNode;

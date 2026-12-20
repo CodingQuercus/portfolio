@@ -1,5 +1,5 @@
 import ProjectSectionTitle from './ProjectSectionTitle';
-import { COLUMN_GAP } from './readingWidth';
+import { COLUMN_GAP } from '../layoutTokens';
 
 type SectionProps = {
     title: string;

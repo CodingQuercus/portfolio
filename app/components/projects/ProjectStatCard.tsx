@@ -12,9 +12,7 @@ export default function ProjectStatCard({
 }: StatCardProps) {
     return (
         <div className="flex flex-col gap-1">
-            <p className="text-4xl md:text-5xl font-medium tracking-tight">
-                {value}
-            </p>
+            <p className="type-display">{value}</p>
             <p className="type-body">{label}</p>
             {subtitle && <p className="type-caption">{subtitle}</p>}
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ProjectCardMini from '../components/ProjectCardMini';
 import { projectList } from '../components/projectList';
+import { PAGE_TOP } from '@/app/components/layoutTokens';
 
 export const metadata: Metadata = {
     title: 'Projects',
@@ -10,8 +11,8 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
     return (
-        <section className="flex flex-col gap-4 pt-24 md:pt-28">
-            <h1 className="type-h1">Projects</h1>
+        <section className={`flex flex-col gap-4 ${PAGE_TOP}`}>
+            <h1 className="type-display">Projects</h1>
 
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
                 {projectList.map((project) => (

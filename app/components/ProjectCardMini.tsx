@@ -19,11 +19,11 @@ export default function ProjectCardMini({
 }: ProjectCardMiniProps) {
     return (
         <li
-            className="flex flex-col rounded-3xl p-6 md:p-8 min-h-80"
+            className="flex flex-col rounded-3xl p-5 md:p-6 min-h-80"
             style={{ backgroundColor, color: CARD_TEXT }}
         >
             <div className="flex flex-col gap-2 mb-4">
-                <h2 className="type-card-title">{title}</h2>
+                <h2 className="type-heading">{title}</h2>
                 <p className="type-body">{description}</p>
             </div>
 

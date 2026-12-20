@@ -44,13 +44,13 @@ export default function ProjectCard({
 
     return (
         <div
-            className="flex flex-col gap-6 rounded-3xl p-6 md:p-8"
+            className="flex flex-col gap-6 rounded-3xl p-5 md:p-6"
             style={{ backgroundColor, color: CARD_TEXT }}
         >
             {isCompact ? (
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-1">
-                        <Heading className="type-card-title w-full">
+                        <Heading className="type-display w-full">
                             {title}
                         </Heading>
                         {(role || year) && (
@@ -64,7 +64,7 @@ export default function ProjectCard({
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start">
                     <div className="flex flex-col gap-2">
-                        <Heading className="type-card-title w-full">
+                        <Heading className="type-heading w-full">
                             {title}
                         </Heading>
                         <p className="type-body w-full">{description}</p>

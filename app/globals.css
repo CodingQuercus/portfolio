@@ -8,6 +8,9 @@
     --surface: #ececec;
     --foreground: #040404;
     color-scheme: light;
+    /* The fixed header's height, border included. Pages start this far down
+       plus the gap below it (PAGE_TOP in components/layoutTokens.ts), and the mobile menu opens under it. */
+    --nav-height: 81px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -48,25 +51,36 @@ body {
     font-family: var(--font-montserrat);
 }
 
+/* Anchor jumps stop the same gap below the header as page tops (PAGE_TOP in components/layoutTokens.ts). */
 html {
-    scroll-padding-top: 120px;
+    scroll-padding-top: calc(var(--nav-height) + 1.5rem);
 }
-
-@media (prefers-reduced-motion: reduce) {
+@media (width >= 48rem) {
     html {
-        scroll-behavior: auto;
+        scroll-padding-top: calc(var(--nav-height) + 2rem);
     }
 }
 
-/* Type scale — use these instead of ad-hoc size/weight combinations. */
-@utility type-h1 {
-    @apply text-4xl md:text-5xl lg:text-7xl font-medium tracking-tighter;
+/* Type scale: use these instead of ad-hoc size and weight combinations.
+   Six sizes at laptop width: 48, 32, 24, 18, 16 and 14px. Every heading is
+   medium weight, so size alone sets the order. The hero sets its own sizes. */
+/* Page titles (the About name, the Projects page and each case study) and
+   stat values. */
+@utility type-display {
+    @apply text-4xl md:text-5xl font-medium tracking-tighter;
 }
-@utility type-card-title {
-    @apply text-2xl md:text-3xl lg:text-4xl font-medium tracking-tight;
+/* Big section headings (Projects, Contact). */
+@utility type-title {
+    @apply text-[1.75rem] md:text-[2rem] font-medium tracking-tight;
 }
-@utility type-h2 {
-    @apply text-2xl md:text-[1.75rem] font-semibold tracking-tight;
+/* Section titles on the case studies and About, project card titles and
+   the footer email. */
+@utility type-heading {
+    @apply text-2xl font-medium tracking-tight;
+}
+/* Subheadings: insights, process steps, hobbies. */
+@utility type-subheading {
+    @apply text-lg font-medium;
 }
 @utility type-body {
     @apply text-base leading-7;
@@ -76,19 +90,4 @@ html {
 }
 @utility type-caption {
     @apply text-sm text-foreground/60;
-}
-@utility type-section {
-    @apply text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight;
-}
-/* Case-study prose: 16px at every width, with room between lines. */
-@utility type-reading {
-    @apply text-base leading-7;
-}
-/* Case-study section titles: 24px at every width. */
-@utility type-case-title {
-    @apply text-2xl font-semibold tracking-tight;
-}
-/* Case-study subheadings (insights, process steps): 18px, a step below the title. */
-@utility type-case-subtitle {
-    @apply text-lg font-semibold;
 }

@@ -1,5 +1,5 @@
 import { Children } from 'react';
-import { COLUMN_GAP } from './readingWidth';
+import { COLUMN_GAP } from '../layoutTokens';
 
 type ProjectColumnsProps = {
     children: React.ReactNode;

@@ -1,6 +1,6 @@
 import { type LucideIcon } from 'lucide-react';
 import { CARD_TEXT } from '@/app/components/cardText';
-import { READING_WIDTH } from './readingWidth';
+import { READING_WIDTH } from '../layoutTokens';
 
 type Phase = {
     name: string;
@@ -89,10 +89,8 @@ export default function ProjectPhases({
                         <div
                             className={`flex flex-col gap-1 ${READING_WIDTH} ${isLast ? '' : 'pb-6'}`}
                         >
-                            <h3 className="type-case-subtitle">
-                                {phase.title}
-                            </h3>
-                            <p className="type-reading">{phase.information}</p>
+                            <h3 className="type-subheading">{phase.title}</h3>
+                            <p className="type-body">{phase.information}</p>
                             {loopLast && isLast && (
                                 <p className="sr-only">
                                     Prototype and test were repeated in rounds.

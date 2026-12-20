@@ -1,5 +1,5 @@
 import ProjectStatCard from './ProjectStatCard';
-import { COLUMN_GAP } from './readingWidth';
+import { COLUMN_GAP } from '../layoutTokens';
 
 type StatItem = {
     value: string;
