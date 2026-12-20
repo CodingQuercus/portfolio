@@ -3,6 +3,8 @@ import BackButton from './BackButton';
 
 type ProjectHeaderProps = {
     title: string;
+    /** See ProjectCard. */
+    longTitle?: boolean;
     backgroundColor: string;
     description: string;
     tags: string[];
@@ -13,6 +15,7 @@ type ProjectHeaderProps = {
 
 export default function ProjectHeader({
     title,
+    longTitle,
     backgroundColor,
     description,
     tags,
@@ -25,6 +28,7 @@ export default function ProjectHeader({
             <BackButton label="Back to projects" />
             <ProjectCard
                 title={title}
+                longTitle={longTitle}
                 backgroundColor={backgroundColor}
                 description={description}
                 tags={tags}

@@ -14,6 +14,9 @@ type ProjectCardProps = {
     mockupImage?: StaticImageData;
     mockupAlt?: string;
     variant?: 'default' | 'compact';
+    /** A title of several words on a project page (the thesis) is set one
+        size down, so it doesn't fill a phone screen. */
+    longTitle?: boolean;
     /** Shown under the title on project pages. */
     role?: string;
     year?: string;
@@ -35,6 +38,7 @@ export default function ProjectCard({
     mockupImage,
     mockupAlt = '',
     variant = 'default',
+    longTitle = false,
     role,
     year,
     links,
@@ -50,7 +54,9 @@ export default function ProjectCard({
             {isCompact ? (
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-col gap-1">
-                        <Heading className="type-display w-full">
+                        <Heading
+                            className={`${longTitle ? 'type-title' : 'type-display'} w-full`}
+                        >
                             {title}
                         </Heading>
                         {(role || year) && (
