@@ -75,7 +75,7 @@ export default function AwarePage() {
             </ProjectSection>
 
             <ProjectSection
-                title="Concept Evolution"
+                title="Concept evolution"
                 media={
                     <ProjectImage
                         src={moscowImage}
@@ -125,7 +125,7 @@ export default function AwarePage() {
             </ProjectSection>
 
             <ProjectSection
-                title="Pin Clustering"
+                title="Pin clustering"
                 media={
                     <ProjectCodeBlock
                         code={clusterCode}

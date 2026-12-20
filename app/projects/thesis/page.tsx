@@ -83,7 +83,7 @@ export default function ThesisPage() {
                             name: 'Define',
                             color: '#15803D',
                             Icon: Target,
-                            title: 'Thematic Analysis & User Need Statements',
+                            title: 'Thematic analysis & user need statements',
                             information:
                                 'A thematic analysis of the interview data resulted in 6 themes and 7 user need statements. Key themes included transparency enables trust, reliability through metadata, and efficiency as a motivator.',
                         },
@@ -91,7 +91,7 @@ export default function ThesisPage() {
                             name: 'Ideate',
                             color: '#C2410C',
                             Icon: Lightbulb,
-                            title: 'HMW Questions & Brainstorming',
+                            title: 'HMW questions & brainstorming',
                             information:
                                 'The user need statements were reframed into How Might We questions to create actionable design challenges. The ideation was conducted individually due to project constraints, which focused the output but limited the breadth of ideas explored. Solutions centered on source visibility, metadata display, role-based filtering, and multiple document formats.',
                         },
