@@ -30,8 +30,7 @@ export const projectList: ProjectSummary[] = [
         tags: ['Next.js', 'Supabase', 'Tailwind CSS', 'Recharts'],
         shortTags: ['Next.js', 'Supabase', 'Tailwind CSS', 'Recharts'],
         mockupImage: majMockup,
-        mockupAlt:
-            'Maj on a laptop and a phone, showing the list of job applications.',
+        mockupAlt: "Maj's start page on a laptop.",
     },
     {
         title: 'Designing Trustworthy CUIs for Information Retrieval',
