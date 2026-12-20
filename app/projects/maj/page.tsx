@@ -127,9 +127,10 @@ export default function MajPage() {
                 </ProjectImageRow>
             </ProjectSection>
 
-            <ProjectSection title="Saving jobs before applying">
+            <ProjectSection title="Adding and saving applications">
                 <ProjectParagraph
                     paragraphs={[
+                        'Instead of navigating to a separate page, a slide-in drawer keeps the user in context. Opening a new page breaks the scanning flow, so the same drawer handles both create and edit without interrupting the overview.',
                         'I often found a job a few days before I actually applied, and I wanted somewhere to put it in the meantime. So when the user adds a new entry, it can be saved for later instead of logged as applied.',
                         'A saved job has no date applied yet, but it has a deadline, the last day to apply. The list, calendar and overview all remind the user as the deadline gets closer. Once the user has applied, one click moves it to applied and sets the date to today.',
                     ]}
@@ -148,15 +149,6 @@ export default function MajPage() {
                 </ProjectImageRow>
             </ProjectSection>
 
-            <ProjectSection title="Adding and editing applications">
-                <ProjectParagraph
-                    paragraphs={[
-                        'Instead of navigating to a separate page, a slide-in drawer keeps the user in context. Opening a new page breaks the scanning flow, so editing happens inline without interrupting the overview.',
-                        'The same drawer handles both create and edit.',
-                    ]}
-                />
-            </ProjectSection>
-
             <ProjectSection
                 title="Detail view"
                 mediaFirst
@@ -171,7 +163,7 @@ export default function MajPage() {
                 <ProjectParagraph
                     paragraphs={[
                         'Each application has a detail page with its status, the full job description, events, notes and contacts.',
-                        'Status can be changed directly on the detail page, or from the list by clicking the status, which opens the same menu. Either way, no navigation required. Status updates happen often, especially early in a search, and removing that friction keeps the workflow fast.',
+                        'Status can be changed directly on the detail page, or from the list by clicking the status, which opens the same menu. Either way, no navigation is required. Status updates happen often, especially early in a search, and removing that friction keeps the workflow fast.',
                     ]}
                 />
             </ProjectSection>
@@ -208,7 +200,7 @@ export default function MajPage() {
                 }
                 below={
                     <ProjectKeyInsight
-                        introduction="Why I removed the in-process rate"
+                        introduction="I removed the in-process rate."
                         paragraphs={[
                             "The first version showed the in-process rate, the share of applications that had moved past applied. But replies are mostly out of the user's control, a low percentage can feel like a grade, and the rate even drops the more the user applies. So I replaced it with numbers that count what the user actually does.",
                         ]}
@@ -260,15 +252,15 @@ export default function MajPage() {
             <ProjectSection title="Technical decisions">
                 <ProjectColumns>
                     <ProjectKeyInsight
-                        introduction="Server components fetch data, client components handle interactivity."
+                        introduction="Server components fetch data, and client components handle interactivity."
                         paragraphs={[
-                            'Page-level data fetching happens in server components, no loading states, and no useEffect for initial data. Supabase Row Level Security ensures users can only access their own data server-side, even if client-side code is modified.',
+                            'Page-level data fetching happens in server components, so there are no loading states and no useEffect for initial data.',
                         ]}
                     />
                     <ProjectKeyInsight
                         introduction="Optimistic updates with rollback."
                         paragraphs={[
-                            "Status changes update the UI immediately before the database confirms. The previous status is saved before the update, if the write fails, it's restored. This keeps the interface feeling fast without sacrificing correctness.",
+                            "Status changes update the UI immediately before the database confirms. The previous status is saved before the update, so if the write fails, it's restored. This keeps the interface feeling fast without sacrificing correctness.",
                         ]}
                     />
                 </ProjectColumns>
