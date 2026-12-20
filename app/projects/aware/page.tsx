@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { PAGE_TOP } from '@/app/components/layoutTokens';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
@@ -44,12 +45,10 @@ for (let j = i + 1; j < pins.length; j++) {
 
 export default function AwarePage() {
     return (
-        <article
-            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
-        >
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="aWAre"
-                backgroundColor="#106681"
+                backgroundColor={projectColor('/projects/aware')}
                 description="A safety app developed in collaboration with marketing students at Edith Cowan University in Perth, providing users with hazard alerts and local community posts across Western Australia."
                 tags={[
                     'International Collaboration',

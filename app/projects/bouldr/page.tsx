@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { PAGE_TOP } from '@/app/components/layoutTokens';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
@@ -33,12 +34,10 @@ const v2Phone = { framed: true };
 
 export default function BouldRPage() {
     return (
-        <article
-            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
-        >
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="BouldR"
-                backgroundColor="#258047"
+                backgroundColor={projectColor('/projects/bouldr')}
                 description="A bouldering log for iOS and Android, for climbers who want to keep track of their projects, attempts and sends. A rewrite of the Android app I built during a mobile development course at Umeå University."
                 tags={[
                     'React Native',

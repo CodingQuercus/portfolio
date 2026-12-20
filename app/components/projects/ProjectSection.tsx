@@ -29,9 +29,7 @@ export default function ProjectSection({
         </div>
     );
 
-    if (!media) return text;
-
-    const split = (
+    const body = media ? (
         <div
             className={`grid grid-cols-1 lg:grid-cols-2 items-start lg:items-center ${COLUMN_GAP}`}
         >
@@ -43,13 +41,15 @@ export default function ProjectSection({
                 {media}
             </div>
         </div>
+    ) : (
+        text
     );
 
-    if (!below) return split;
+    if (!below) return body;
 
     return (
         <div className="flex flex-col gap-6 md:gap-8">
-            {split}
+            {body}
             {below}
         </div>
     );

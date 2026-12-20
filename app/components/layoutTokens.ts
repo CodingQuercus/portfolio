@@ -12,3 +12,6 @@ export const COLUMN_GAP = 'gap-4 md:gap-6 lg:gap-12';
 // gap you see below it: 24px on phones, 32px from tablet width up.
 export const PAGE_TOP =
     'pt-[calc(var(--nav-height)+1.5rem)] md:pt-[calc(var(--nav-height)+2rem)]';
+
+// The outer column of every case study: header, then sections.
+export const CASE_STUDY_PAGE = `flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`;

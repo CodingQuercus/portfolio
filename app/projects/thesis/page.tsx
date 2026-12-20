@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { PAGE_TOP } from '@/app/components/layoutTokens';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
@@ -32,13 +33,11 @@ export const metadata: Metadata = {
 
 export default function ThesisPage() {
     return (
-        <article
-            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
-        >
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="Designing Trustworthy CUIs for Reliable Information Retrieval"
                 longTitle
-                backgroundColor="#0B6FC2"
+                backgroundColor={projectColor('/projects/thesis')}
                 description="A design thinking study exploring how conversational interfaces can be designed to support reliable, AI-driven information retrieval in quality management systems, with a focus on transparency and user trust."
                 tags={[
                     'M.Sc. Thesis',

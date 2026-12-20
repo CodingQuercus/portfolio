@@ -115,3 +115,10 @@ export const projectList: ProjectSummary[] = [
         shortTags: ['React', 'ASP.NET Core', 'Phaser'],
     },
 ];
+
+// A case study's header uses the same colour as its card.
+export function projectColor(href: string): string {
+    const project = projectList.find((p) => p.href === href);
+    if (!project) throw new Error(`No project in projectList for ${href}`);
+    return project.backgroundColor;
+}

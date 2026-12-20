@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { PAGE_TOP } from '@/app/components/layoutTokens';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
@@ -175,12 +176,10 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
 
 export default function SketchPage() {
     return (
-        <article
-            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
-        >
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="Sketch'N'Guess"
-                backgroundColor="#D11F70"
+                backgroundColor={projectColor('/projects/sketchnguess')}
                 description="A GPS-based multiplayer drawing and guessing game for mobile, developed during a design sprint using React Native, Node.js and Socket.io for real-time communication."
                 tags={[
                     'Mobile Development',

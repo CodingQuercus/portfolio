@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
-import { PAGE_TOP } from '@/app/components/layoutTokens';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
@@ -21,12 +22,10 @@ export const metadata: Metadata = {
 
 export default function FikaSpeletPage() {
     return (
-        <article
-            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
-        >
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="FikaSpelet"
-                backgroundColor="#0050A1"
+                backgroundColor={projectColor('/projects/fikaspelet')}
                 description="A web-based marketing game developed in collaboration with Svensk Husman, combining gamification with brand marketing. 2,500 play sessions over two days."
                 tags={[
                     'Design-Build-Test',

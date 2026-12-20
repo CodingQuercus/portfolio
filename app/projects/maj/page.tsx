@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { PAGE_TOP } from '@/app/components/layoutTokens';
+import { CASE_STUDY_PAGE } from '@/app/components/layoutTokens';
+import { projectColor } from '@/app/components/projectList';
 
 import ProjectHeader from '@/app/components/projects/ProjectHeader';
 import ProjectSection from '@/app/components/projects/ProjectSection';
@@ -34,12 +35,10 @@ export const metadata: Metadata = {
 
 export default function MajPage() {
     return (
-        <article
-            className={`flex flex-col gap-8 md:gap-10 min-h-screen ${PAGE_TOP}`}
-        >
+        <article className={CASE_STUDY_PAGE}>
             <ProjectHeader
                 title="Maj"
-                backgroundColor="#0F766E"
+                backgroundColor={projectColor('/projects/maj')}
                 description="My application journal, a full-stack job application tracker built to solve a real problem during my own job search."
                 tags={[
                     'Next.js',
