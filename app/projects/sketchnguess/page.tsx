@@ -47,7 +47,7 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
     {
         title: 'Creating and joining a game',
         paragraphs: [
-            'The host sets up the game, canvas size, round duration and their nickname. The server generates a lobby code. Other players join by entering the code and a nickname.',
+            'The host sets up the game by choosing the canvas size, round duration, number of rounds and their nickname. The server generates a lobby code. Other players join by entering the code and a nickname.',
         ],
         phones: [
             {
@@ -80,7 +80,7 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
     {
         title: 'Starting a round',
         paragraphs: [
-            'Once everyone is in, the lobby shows a live leaderboard that updates after each round. The host starts each round when ready, the server then randomly assigns who draws and gives them a word.',
+            'Once everyone is in, the lobby shows a live leaderboard that updates after each round. The host starts each round when ready, and the server then randomly assigns who draws and gives them a word.',
         ],
         phones: [
             {
@@ -103,6 +103,16 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
                 alt: 'Android lobby screen showing the countdown overlay with the number 4 before the round starts.',
                 caption: 'Countdown before a round on Android',
             },
+            {
+                src: iphoneLeaderboard,
+                alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and Leave and Start buttons.',
+                caption: 'Updated leaderboard on iOS',
+            },
+            {
+                src: androidLeaderboard,
+                alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and a Leave button.',
+                caption: 'Updated leaderboard on Android',
+            },
         ],
     },
     {
@@ -121,6 +131,14 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
                 alt: 'Android draw screen showing the word BOX with a slightly larger brush size selected on the drawing tools panel.',
                 caption: 'Drawing further along on Android',
             },
+        ],
+    },
+    {
+        title: 'Guessing',
+        paragraphs: [
+            'Guessers see the drawing appear stroke by stroke and type their guesses into the chat. Every message is checked server-side. A correct guess ends the round immediately, awards points to both the guesser and the drawer, and notifies all players.',
+        ],
+        phones: [
             {
                 src: iphoneGuess,
                 alt: 'iOS guess screen showing a partial GPS-traced shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
@@ -131,14 +149,6 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
                 alt: 'iOS guess screen showing a near-complete GPS-traced box shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
                 caption: 'Guessing on iOS',
             },
-        ],
-    },
-    {
-        title: 'Guessing',
-        paragraphs: [
-            'Guessers see the drawing appear stroke by stroke and type their guesses into the chat. Every message is checked server-side, a correct guess ends the round immediately, awards points to both the guesser and the drawer, and notifies all players.',
-        ],
-        phones: [
             {
                 src: iphoneChat,
                 alt: 'iOS draw screen showing the word BOX, a chat message from OAK2 reading HOUSE on the map canvas, drawing tools for brush size, stroke style, undo, and color, plus a To Lobby button.',
@@ -158,16 +168,6 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
                 src: androidCorrect,
                 alt: 'Android draw screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX.',
                 caption: 'A correct guess on Android',
-            },
-            {
-                src: iphoneLeaderboard,
-                alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and Leave and Start buttons.',
-                caption: 'Updated leaderboard on iOS',
-            },
-            {
-                src: androidLeaderboard,
-                alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and a Leave button.',
-                caption: 'Updated leaderboard on Android',
             },
         ],
     },
@@ -257,7 +257,7 @@ export default function SketchPage() {
                 <ProjectKeyInsight
                     introduction="My main focus was the Node.js server and the chat function."
                     paragraphs={[
-                        'The server handles all game logic. Creating and joining games, assigning the drawer and word, distributing roles to connected clients, and managing the full session state via Socket.io. The chat doubles as the guessing mechanism: incoming messages are checked against the correct word server-side, and a correct guess ends the round and distributes points. Beyond the server, I contributed across the project where needed.',
+                        'The server handles all game logic: creating and joining games, assigning the drawer and word, distributing roles to connected clients, and managing the full session state via Socket.io. The chat doubles as the guessing mechanism: incoming messages are checked against the correct word server-side, and a correct guess ends the round and distributes points. Beyond the server, I contributed across the project where needed.',
                     ]}
                 />
             </ProjectSection>
