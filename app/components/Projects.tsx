@@ -25,7 +25,7 @@ export default function Projects() {
     const playIntro = introMode === 'play';
 
     return (
-        // The first project shows below the hero, so on a first visit the
+        // The top of this section shows below the hero, so on a first visit the
         // whole section waits until the name has been typed and split.
         <motion.section
             initial={{ opacity: 0 }}

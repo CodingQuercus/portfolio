@@ -23,9 +23,6 @@ const splitTransition: Transition = {
 };
 const instant: Transition = { duration: 0 };
 
-// A little shorter than the screen, so the first project shows below it.
-const HERO_HEIGHT = 'min-h-[calc(100svh-14rem)] md:min-h-[calc(100svh-16rem)]';
-
 type Phase = 'typing' | 'split';
 
 /** Drives the intro: letters typed so far, and whether the name has split. */
@@ -102,9 +99,8 @@ function NameSlot({
 }
 
 /**
- * "Åke Flatholm" typed out in the centre of the screen before the split. The
- * hero is shorter than the screen, so the name also moves up as it splits,
- * which makes room for the first project below.
+ * "Åke Flatholm" typed out before the split. It is centred in the screen and
+ * not in the hero, which is a little shorter so the projects show below it.
  */
 function IntroName({
     typed,
@@ -234,7 +230,7 @@ export default function Hero() {
     return (
         <section
             aria-label="Introduction"
-            className={`@container relative flex flex-col gap-2 md:gap-4 justify-center pt-(--nav-height) ${HERO_HEIGHT} overflow-x-clip [--name:clamp(6rem,10vw,8rem)]`}
+            className="@container relative flex flex-col gap-2 md:gap-4 justify-center pt-(--nav-height) min-h-[90svh] overflow-x-clip [--name:clamp(6rem,10vw,8rem)]"
         >
             <h1 className="sr-only">
                 Åke Flatholm, UX Designer and Developer based in Sweden. I enjoy

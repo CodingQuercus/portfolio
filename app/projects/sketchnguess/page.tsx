@@ -11,27 +11,16 @@ import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
 import ProjectSteps from '@/app/components/projects/ProjectSteps';
 
 import iphoneStart from '@/public/sng/sng_i_start.png';
-import iphoneCreate from '@/public/sng/sng_i_create.png';
-import iphoneCreate2 from '@/public/sng/sng_i_create2.png';
-import iphoneLobby from '@/public/sng/sng_i_lobby.png';
-import iphoneLobby2 from '@/public/sng/sng_i_lobby2.png';
-import iphoneGamestart from '@/public/sng/sng_i_gamestart.png';
-import iphoneGuess from '@/public/sng/sng_i_guess1.png';
-import iphoneGuess2 from '@/public/sng/sng_i_guess2.png';
-import iphoneChat from '@/public/sng/sng_i_chat.png';
+import iphoneCreate from '@/public/sng/sng_i_create2.png';
+import iphoneGuess from '@/public/sng/sng_i_guess2.png';
 import iphoneCorrect from '@/public/sng/sng_i_correct_guess.png';
 import iphoneLeaderboard from '@/public/sng/sng_i_leaderboard.png';
 
 import androidStart from '@/public/sng/sng_a_start.png';
-import androidJoin from '@/public/sng/sng_a_join1.png';
-import androidJoin2 from '@/public/sng/sng_a_join2.png';
-import androidLobby from '@/public/sng/sng_a_lobby.png';
+import androidJoin from '@/public/sng/sng_a_join2.png';
 import androidGamestart from '@/public/sng/sng_a_gamestart.png';
 import androidDraw from '@/public/sng/sng_a_draw.png';
-import androidDraw2 from '@/public/sng/sng_a_draw2.png';
 import androidChat from '@/public/sng/sng_a_chat.png';
-import androidCorrect from '@/public/sng/sng_a_correct_guess.png';
-import androidLeaderboard from '@/public/sng/sng_a_leaderboard.png';
 
 export const metadata: Metadata = {
     title: "Sketch'N'Guess",
@@ -44,7 +33,12 @@ export const metadata: Metadata = {
 const PHONE_RATIO = '9/18.65';
 
 // The game from start to finish, one step at a time.
-const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
+const steps: {
+    title: string;
+    paragraphs: string[];
+    phones: Mockup[];
+    wide?: boolean;
+}[] = [
     {
         title: 'Creating and joining a game',
         paragraphs: [
@@ -53,28 +47,13 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
         phones: [
             {
                 src: iphoneCreate,
-                alt: 'iOS create screen showing a map with a canvas boundary and canvas size options.',
-                caption: 'Setting up the canvas on iOS',
-            },
-            {
-                src: iphoneCreate2,
                 alt: 'iOS create screen showing a map preview, canvas size set to 50x50, duration set to 3 minutes, rounds set to 5, nickname field filled with Oak, plus Back and Create buttons.',
                 caption: 'Setting up the game on iOS',
             },
             {
-                src: iphoneLobby,
-                alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with player OAK on 0 points, and Leave and Start buttons.',
-                caption: 'The created lobby on iOS',
-            },
-            {
                 src: androidJoin,
-                alt: 'Android join screen showing an empty form with fields for Lobby Code and Nickname, plus Back and Join buttons.',
-                caption: 'Joining a game on Android',
-            },
-            {
-                src: androidJoin2,
                 alt: 'Android join screen showing the join form filled in with lobby code Q286O5 and nickname Oak2.',
-                caption: 'Join details filled in on Android',
+                caption: 'Joining a game on Android',
             },
         ],
     },
@@ -85,21 +64,6 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
         ],
         phones: [
             {
-                src: iphoneLobby2,
-                alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with players OAK and OAK2 both on 0 points, and Leave and Start buttons.',
-                caption: 'Lobby on iOS',
-            },
-            {
-                src: androidLobby,
-                alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 1 of 5 with players OAK and OAK2 both on 0 points, and a Leave button.',
-                caption: 'Lobby on Android',
-            },
-            {
-                src: iphoneGamestart,
-                alt: 'iOS lobby screen showing the countdown overlay with the number 4, room code Q28605, and players OAK and OAK2 both on 0 points.',
-                caption: 'Countdown before a round on iOS',
-            },
-            {
                 src: androidGamestart,
                 alt: 'Android lobby screen showing the countdown overlay with the number 4 before the round starts.',
                 caption: 'Countdown before a round on Android',
@@ -109,17 +73,14 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
                 alt: 'iOS lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and Leave and Start buttons.',
                 caption: 'Updated leaderboard on iOS',
             },
-            {
-                src: androidLeaderboard,
-                alt: 'Android lobby screen showing room code Q28605, a leaderboard in round 2 of 5 with OAK on 10 points and OAK2 on 5 points, and a Leave button.',
-                caption: 'Updated leaderboard on Android',
-            },
         ],
     },
     {
-        title: 'Drawing',
+        title: 'Drawing and guessing',
+        wide: true,
         paragraphs: [
             'The drawer sees their word and starts moving. GPS coordinates stream in real time to the server and out to all connected guessers, rendered as polylines on a blank map canvas. The drawer can adjust brush size, color and undo strokes while moving.',
+            'Guessers see the drawing appear stroke by stroke and type their guesses into the chat. Every message is checked server-side. A correct guess ends the round immediately, awards points to both the guesser and the drawer, and notifies all players.',
         ],
         phones: [
             {
@@ -128,32 +89,9 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
                 caption: 'Drawing in progress on Android',
             },
             {
-                src: androidDraw2,
-                alt: 'Android draw screen showing the word BOX with a slightly larger brush size selected on the drawing tools panel.',
-                caption: 'Drawing further along on Android',
-            },
-        ],
-    },
-    {
-        title: 'Guessing',
-        paragraphs: [
-            'Guessers see the drawing appear stroke by stroke and type their guesses into the chat. Every message is checked server-side. A correct guess ends the round immediately, awards points to both the guesser and the drawer, and notifies all players.',
-        ],
-        phones: [
-            {
                 src: iphoneGuess,
-                alt: 'iOS guess screen showing a partial GPS-traced shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
-                caption: 'Watching the drawing appear on iOS',
-            },
-            {
-                src: iphoneGuess2,
                 alt: 'iOS guess screen showing a near-complete GPS-traced box shape on the map canvas, a text input for guesses, a Guess button, and a To Lobby button.',
                 caption: 'Guessing on iOS',
-            },
-            {
-                src: iphoneChat,
-                alt: 'iOS draw screen showing the word BOX, a chat message from OAK2 reading HOUSE on the map canvas, drawing tools for brush size, stroke style, undo, and color, plus a To Lobby button.',
-                caption: 'Chat with guesses on iOS',
             },
             {
                 src: androidChat,
@@ -164,11 +102,6 @@ const steps: { title: string; paragraphs: string[]; phones: Mockup[] }[] = [
                 src: iphoneCorrect,
                 alt: 'iOS guess screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX, with the guess input and buttons faded in the background.',
                 caption: 'A correct guess on iOS',
-            },
-            {
-                src: androidCorrect,
-                alt: 'Android draw screen showing the correct guess overlay with the message: OAK guessed the correct word! It was BOX.',
-                caption: 'A correct guess on Android',
             },
         ],
     },
