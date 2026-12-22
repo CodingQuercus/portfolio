@@ -3,7 +3,7 @@ import { StaticImageData } from 'next/image';
 import majMockup from '@/public/maj/maj_mockup.png';
 import thesisMockup from '@/public/thesis/thesis_mockup.png';
 import awareMockup from '@/public/aware/aware_mockup.png';
-import sngMockup from '@/public/sng/sng_mockup.png';
+import bouldrMockup from '@/public/bouldr/bouldr_mockup.png';
 
 type ProjectSummary = {
     title: string;
@@ -86,6 +86,9 @@ export const projectList: ProjectSummary[] = [
         href: '/projects/bouldr',
         tags: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
         shortTags: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+        mockupImage: bouldrMockup,
+        mockupAlt:
+            'BouldR on three phones: projects, a route being sent and the log.',
     },
     {
         title: "Sketch'N'Guess",
@@ -101,8 +104,6 @@ export const projectList: ProjectSummary[] = [
             'Figma',
         ],
         shortTags: ['React Native', 'Node.js', 'Socket.io', 'Figma'],
-        mockupImage: sngMockup,
-        mockupAlt: "Sketch'N'Guess on three phones during a game.",
     },
     {
         title: 'FikaSpelet',
