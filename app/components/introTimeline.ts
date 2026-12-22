@@ -1,4 +1,4 @@
-// First-load intro on the home page. Shared by Hero and Navbar (seconds).
+// First-load intro on the home page. Shared by Hero, Navbar and Projects (seconds).
 
 export const FIRST = 'Åke';
 export const LAST = 'Flatholm';
@@ -18,3 +18,4 @@ export const TAGLINE_DELAY = PILLS_DELAY + 0.5;
 
 // Relative to page load
 export const NAVBAR_DELAY = SPLIT_AT + TAGLINE_DELAY;
+export const PROJECTS_DELAY = NAVBAR_DELAY;

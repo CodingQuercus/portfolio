@@ -23,6 +23,9 @@ const splitTransition: Transition = {
 };
 const instant: Transition = { duration: 0 };
 
+// A little shorter than the screen, so the first project shows below it.
+const HERO_HEIGHT = 'min-h-[calc(100svh-14rem)] md:min-h-[calc(100svh-16rem)]';
+
 type Phase = 'typing' | 'split';
 
 /** Drives the intro: letters typed so far, and whether the name has split. */
@@ -98,7 +101,11 @@ function NameSlot({
     );
 }
 
-/** "Åke Flatholm" typed out in the centre of the hero before the split. */
+/**
+ * "Åke Flatholm" typed out in the centre of the screen before the split. The
+ * hero is shorter than the screen, so the name also moves up as it splits,
+ * which makes room for the first project below.
+ */
 function IntroName({
     typed,
     idPrefix,
@@ -114,7 +121,7 @@ function IntroName({
 }) {
     return (
         <div
-            className={`absolute inset-0 flex-wrap items-center justify-center content-center gap-x-6 md:gap-x-8 pointer-events-none ${className}`}
+            className={`absolute inset-x-0 top-0 h-svh flex-wrap items-center justify-center content-center gap-x-6 md:gap-x-8 pointer-events-none ${className}`}
         >
             <motion.div
                 layoutId={`${idPrefix}-first`}
@@ -204,9 +211,11 @@ export default function Hero() {
     const animate = mode === 'play';
 
     // "Flatholm" is about 4.2 times as wide as its font size, so this makes it
-    // span the content width (screen minus the 16px gutters) on phones.
+    // span the section's width on phones. Measured from the section (cqw) and
+    // not the screen (vw), since vw includes a desktop scrollbar and the last
+    // letter would be cut off in a narrow window.
     const mobileName =
-        'text-[length:min(calc((100vw-2rem)/4.2),9rem)] font-medium leading-none tracking-tighter';
+        'text-[length:min(calc(100cqw/4.2),9rem)] font-medium leading-none tracking-tighter';
     const mobilePill = 'rounded-full bg-foreground px-4 py-2';
     const mobilePillText = 'font-medium text-background text-center text-sm';
 
@@ -225,7 +234,7 @@ export default function Hero() {
     return (
         <section
             aria-label="Introduction"
-            className="relative flex flex-col gap-2 md:gap-4 justify-center min-h-screen overflow-x-clip [--name:clamp(6rem,10vw,8rem)]"
+            className={`@container relative flex flex-col gap-2 md:gap-4 justify-center pt-(--nav-height) ${HERO_HEIGHT} overflow-x-clip [--name:clamp(6rem,10vw,8rem)]`}
         >
             <h1 className="sr-only">
                 Åke Flatholm, UX Designer and Developer based in Sweden. I enjoy
