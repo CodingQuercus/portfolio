@@ -1,11 +1,14 @@
 import Image, { StaticImageData } from 'next/image';
 
 import { COLUMN_GAP } from '../layoutTokens';
+import LoopingVideo from './LoopingVideo';
 
 export type Mockup = {
     src: StaticImageData;
     alt: string;
     caption?: string;
+    /** A looping recording to show instead, with src as its still image. */
+    video?: string;
 };
 
 type MockupFigureProps = {
@@ -30,11 +33,19 @@ export function MockupFigure({
                 className={`w-full rounded-2xl overflow-hidden ${framed ? 'border border-foreground/10' : ''}`}
                 style={{ aspectRatio: aspectRatio ?? 'auto' }}
             >
-                <Image
-                    src={mockup.src}
-                    alt={mockup.alt}
-                    className="w-full h-full object-cover"
-                />
+                {mockup.video ? (
+                    <LoopingVideo
+                        src={mockup.video}
+                        poster={mockup.src.src}
+                        label={mockup.alt}
+                    />
+                ) : (
+                    <Image
+                        src={mockup.src}
+                        alt={mockup.alt}
+                        className="w-full h-full object-cover"
+                    />
+                )}
             </div>
             {mockup.caption && (
                 <figcaption className="type-caption text-center">
