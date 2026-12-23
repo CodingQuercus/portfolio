@@ -8,8 +8,8 @@ import ProjectParagraph from '@/app/components/projects/ProjectParagraph';
 import ProjectPhoneStrip from '@/app/components/projects/ProjectPhoneStrip';
 import ProjectKeyInsight from '@/app/components/projects/ProjectKeyInsight';
 
-// v2 screenshots, taken in the simulator with example routes: 2 and 4 on
-// 2026-12-07, the rest and the send recording on 2026-12-22.
+// v2 screenshots and the send recording, taken in the simulator with example
+// routes on 2026-12-23.
 import projectsImage from '@/public/bouldr/v2/1-projects.png';
 import logImage from '@/public/bouldr/v2/2-log.png';
 import routeImage from '@/public/bouldr/v2/3-route.png';
@@ -122,7 +122,7 @@ export default function BouldRPage() {
                         phones={[
                             {
                                 src: routeImage,
-                                alt: 'Route screen for The Roof, graded 7A, with 35 attempts over 5 sessions shown as bars and a Mark as sent button.',
+                                alt: 'Route screen for The Roof, graded 7A, with 35 attempts over 5 sessions, a counter for today, the sessions shown as bars and a Mark as sent button.',
                                 caption: 'Project',
                             },
                             {
@@ -133,7 +133,7 @@ export default function BouldRPage() {
                             },
                             {
                                 src: sentRouteImage,
-                                alt: 'The Roof after it was sent: a Sent Dec 22 label, 36 attempts over 6 sessions and the line Sent on attempt 36 after 35 days.',
+                                alt: 'The Roof after it was sent, with “Sent Dec 23, added Nov 18” under the name, 36 attempts over 6 sessions and the line “Sent on attempt 36 after 35 days”.',
                                 caption: 'Sent route',
                             },
                         ]}
