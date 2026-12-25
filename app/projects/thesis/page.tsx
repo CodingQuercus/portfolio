@@ -165,12 +165,12 @@ export default function ThesisPage() {
                         stats={[
                             {
                                 value: '90',
-                                label: 'SUS score out of 100 (System Usability Scale)',
+                                label: 'SUS score out of 100 (System Usability Scale), n\u00a0=\u00a04',
                                 subtitle: 'Grade A, excellent usability',
                             },
                             {
                                 value: '5.50',
-                                label: 'Trust score out of 7 (S-TIAS)',
+                                label: 'Trust score out of 7 (S-TIAS), n\u00a0=\u00a04',
                                 subtitle:
                                     'High level of perceived trust in the prototype',
                             },

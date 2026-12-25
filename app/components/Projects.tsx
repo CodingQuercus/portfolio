@@ -8,6 +8,7 @@ import { ChevronRight } from 'lucide-react';
 import { TEXT_LINK } from './linkStyle';
 import { useIntroMode } from './useIntroMode';
 import { EASE_OUT } from './motionTokens';
+import { PROJECTS_DELAY } from './introTimeline';
 
 // Projects with a mockup are the ones featured here.
 const featured = projectList.filter((p) => p.mockupImage);
@@ -24,7 +25,18 @@ export default function Projects() {
     const playIntro = introMode === 'play';
 
     return (
-        <section className="flex flex-col w-full gap-4">
+        // The top of this section shows below the hero, so on a first visit the
+        // whole section waits until the name has been typed and split.
+        <motion.section
+            initial={{ opacity: 0 }}
+            animate={{ opacity: introMode === 'pending' ? 0 : 1 }}
+            transition={
+                playIntro
+                    ? { duration: 1, ease: EASE_OUT, delay: PROJECTS_DELAY }
+                    : { duration: 0 }
+            }
+            className="flex flex-col w-full gap-4"
+        >
             <h2 className="type-title">Projects</h2>
             <div className="flex flex-col gap-4 md:gap-6">
                 {featured.map((project) => (
@@ -60,6 +72,6 @@ export default function Projects() {
                 <span className={TEXT_LINK}>Explore more projects</span>
                 <ChevronRight size={16} aria-hidden="true" />
             </Link>
-        </section>
+        </motion.section>
     );
 }

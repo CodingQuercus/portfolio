@@ -104,7 +104,23 @@ export default function MajPage() {
                 />
             </ProjectSection>
 
-            <ProjectSection title="Application list">
+            <ProjectSection
+                title="Application list"
+                media={
+                    <ProjectImage
+                        src={dateFilterImage}
+                        alt="Date applied filter open, with quick ranges and a two-month calendar."
+                        caption="The date applied filter, with quick ranges or a custom start and end date"
+                    />
+                }
+                below={
+                    <ProjectImage
+                        src={listImage}
+                        alt="Applications list with saved jobs first, then applications by date."
+                        caption="Saved jobs at the top, with how many days are left to apply"
+                    />
+                }
+            >
                 <ProjectParagraph
                     paragraphs={[
                         'The list is where I spent most of my time, so the header with search, filters and the New application button stays in place while scrolling. I chose that over pagination, since splitting the list into pages makes it harder to scan.',
@@ -112,18 +128,6 @@ export default function MajPage() {
                         'On larger screens the list is a table where the role column stays pinned when scrolling sideways. On phones each application is shown as a card instead.',
                     ]}
                 />
-                <ProjectImageRow>
-                    <ProjectImage
-                        src={listImage}
-                        alt="Applications list with saved jobs first, then applications by date."
-                        caption="Saved jobs at the top, with how many days are left to apply"
-                    />
-                    <ProjectImage
-                        src={dateFilterImage}
-                        alt="Date applied filter open, with quick ranges and a two-month calendar."
-                        caption="The date applied filter, with quick ranges or a custom start and end date"
-                    />
-                </ProjectImageRow>
             </ProjectSection>
 
             <ProjectSection title="Adding and saving applications">
